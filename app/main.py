@@ -7,6 +7,7 @@ from fastapi.templating import Jinja2Templates
 
 from app.api.v1 import generate, vision, embeddings, audio, gdpr
 from app.api.v1 import seo, pages, ui, legal, auth
+from app.api.v1 import privacy_api
 from app.api.v1 import settings as settings_router
 from app.api.v1 import audit
 from app.core import config
@@ -103,6 +104,9 @@ app.include_router(embeddings.router, prefix=config.settings.API_V1_STR, tags=["
 app.include_router(audio.router, prefix=config.settings.API_V1_STR, tags=["AI Audio"])
 app.include_router(gdpr.router, prefix=config.settings.API_V1_STR, tags=["GDPR Compliance"])
 
+# Include Privacy API routers (PII detection test)
+app.include_router(privacy_api.router, prefix=config.settings.API_V1_STR, tags=["Privacy Shield"])
+
 # Include Auth routers (SEC-019: Logout functionality)
 app.include_router(auth.router, prefix=config.settings.API_V1_STR, tags=["Authentication"])
 
@@ -177,6 +181,54 @@ app.include_router(
     audit_logs.router,
     prefix=f"{settings.API_V1_STR}/admin",
     tags=["admin-audit"]
+)
+
+# Include playground router (Admin AI Testing)
+from app.api.admin import playground
+app.include_router(
+    playground.router,
+    prefix=f"{settings.API_V1_STR}",
+    tags=["admin-playground"]
+)
+
+# Include LLM config router (Provider Management)
+from app.api.admin import llm_config
+app.include_router(
+    llm_config.router,
+    prefix=f"{settings.API_V1_STR}/admin",
+    tags=["admin-llm-config"]
+)
+
+# Include chat router (Conversation API)
+from app.api.admin import chat
+app.include_router(
+    chat.router,
+    prefix=f"{settings.API_V1_STR}/admin",
+    tags=["admin-chat"]
+)
+
+# Include website analytics router (Marketing Suite)
+from app.api.admin import website_analytics
+app.include_router(
+    website_analytics.router,
+    prefix=f"{settings.API_V1_STR}/admin/analytics",
+    tags=["admin-website-analytics"]
+)
+
+# Include DPO compliance router (Prompt Archiving & Provider Whitelisting)
+from app.api.admin import dpo_compliance
+app.include_router(
+    dpo_compliance.router,
+    prefix=f"{settings.API_V1_STR}/admin/dpo",
+    tags=["admin-dpo-compliance"]
+)
+
+# Include Bias Testing router (EU AI Act Art. 10 Compliance)
+from app.api.admin import bias_testing
+app.include_router(
+    bias_testing.router,
+    prefix=f"{settings.API_V1_STR}/admin",
+    tags=["admin-bias-testing"]
 )
 
 

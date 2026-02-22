@@ -62,9 +62,30 @@ const securityHeaders = [
   }
 ];
 
+/**
+ * PERF-005: CDN Configuration
+ * 
+ * Configure CDN for static asset delivery:
+ * - assetPrefix: CDN URL for /_next/static assets
+ * - images: Remote patterns and loader for CDN optimization
+ * 
+ * Environment Variables:
+ * - NEXT_PUBLIC_CDN_URL: CDN base URL (e.g., https://cdn.ai-orchestra.de)
+ * - NEXT_PUBLIC_CDN_ENABLED: Enable CDN (true/false)
+ */
+const cdnUrl = process.env.NEXT_PUBLIC_CDN_URL || '';
+const cdnEnabled = process.env.NEXT_PUBLIC_CDN_ENABLED === 'true';
+
 const nextConfig: NextConfig = {
   /* config options here */
+  output: 'standalone', // Required for Docker deployment
   outputFileTracingRoot: path.join(__dirname, './'),
+  
+  // PERF-005: CDN asset prefix for static files
+  ...(cdnEnabled && cdnUrl
+    ? { assetPrefix: cdnUrl }
+    : {}),
+  
   eslint: {
     // Warning: This allows production builds to successfully complete even if
     // your project has ESLint errors.
@@ -75,12 +96,34 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: false,
   },
   images: {
+    // PERF-005: CDN image optimization
+    ...(cdnEnabled && cdnUrl
+      ? {
+          loader: 'custom',
+          loaderFile: './src/lib/imageLoader.ts',
+        }
+      : {}),
     remotePatterns: [
       {
         protocol: "https",
         hostname: "**",
       },
+      // CDN domain pattern
+      ...(cdnUrl
+        ? [
+            {
+              protocol: "https" as const,
+              hostname: new URL(cdnUrl).hostname,
+            },
+          ]
+        : []),
     ],
+    // Enable image optimization formats
+    formats: ['image/avif', 'image/webp'],
+    // Device sizes for responsive images
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // Image sizes for different breakpoints
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
   // SEC-003: Apply security headers to all routes
   async headers() {

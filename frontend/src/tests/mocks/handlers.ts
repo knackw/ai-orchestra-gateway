@@ -197,6 +197,7 @@ export const handlers = [
 
   // Audit logging endpoint (SEC-020)
   http.post('/api/v1/audit/log', async ({ request }) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const body = await request.json() as any
     return HttpResponse.json({
       id: 'audit-event-' + Math.random().toString(36).substring(7),

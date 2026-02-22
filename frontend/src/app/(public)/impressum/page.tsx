@@ -149,6 +149,89 @@ export default function ImpressumPage() {
           </p>
         </section>
 
+        {/* EU AI Act Compliance Section */}
+        <section className="mb-8">
+          <h2 className="text-2xl font-semibold mb-4">KI-Systeme und EU AI Act Transparenz</h2>
+          <div className="bg-blue-50 dark:bg-blue-950 border border-blue-200 dark:border-blue-800 p-6 rounded-lg mb-4">
+            <h3 className="text-xl font-semibold mb-3 text-blue-800 dark:text-blue-200">
+              Hinweis gemäß EU AI Act (Verordnung 2024/1689)
+            </h3>
+            <p className="mb-4 text-blue-900 dark:text-blue-100">
+              AI Orchestra Gateway ist ein <strong>Betreiber von KI-Systemen</strong> im Sinne des EU AI Act.
+              Wir vermitteln den Zugang zu KI-Modellen verschiedener Anbieter und stellen sicher, dass alle
+              Transparenzanforderungen gemäß Artikel 50 eingehalten werden.
+            </p>
+          </div>
+
+          <h3 className="text-xl font-semibold mb-3 mt-6">Eingesetzte KI-Systeme</h3>
+          <p className="mb-4">
+            Unsere Plattform ermöglicht den Zugriff auf folgende KI-Modelle:
+          </p>
+          <div className="overflow-x-auto mb-4">
+            <table className="min-w-full border">
+              <thead className="bg-muted">
+                <tr>
+                  <th className="border px-4 py-2 text-left text-sm font-semibold">Anbieter</th>
+                  <th className="border px-4 py-2 text-left text-sm font-semibold">Modelle</th>
+                  <th className="border px-4 py-2 text-left text-sm font-semibold">Risikokategorie</th>
+                  <th className="border px-4 py-2 text-left text-sm font-semibold">Datenstandort</th>
+                </tr>
+              </thead>
+              <tbody className="text-sm">
+                <tr>
+                  <td className="border px-4 py-2">Anthropic (via Vertex AI)</td>
+                  <td className="border px-4 py-2">Claude 3.5 Sonnet, Claude 3 Opus</td>
+                  <td className="border px-4 py-2">Allgemein (General Purpose)</td>
+                  <td className="border px-4 py-2">EU (Frankfurt)</td>
+                </tr>
+                <tr>
+                  <td className="border px-4 py-2">Google (Vertex AI)</td>
+                  <td className="border px-4 py-2">Gemini 1.5 Pro, Gemini 1.5 Flash</td>
+                  <td className="border px-4 py-2">Allgemein (General Purpose)</td>
+                  <td className="border px-4 py-2">EU (Frankfurt)</td>
+                </tr>
+                <tr>
+                  <td className="border px-4 py-2">Scaleway</td>
+                  <td className="border px-4 py-2">Llama 3.1/3.3, Mistral, Qwen</td>
+                  <td className="border px-4 py-2">Allgemein (General Purpose)</td>
+                  <td className="border px-4 py-2">EU (Paris)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 className="text-xl font-semibold mb-3 mt-6">Risikoeinstufung nach EU AI Act</h3>
+          <p className="mb-4">
+            Die über unsere Plattform zugänglichen KI-Systeme sind als <strong>KI-Systeme mit allgemeinem
+            Verwendungszweck (GPAI)</strong> gemäß Kapitel V des EU AI Act eingestuft. Sie fallen nicht unter
+            die Kategorie &quot;Hochrisiko-KI-Systeme&quot; gemäß Anhang III der Verordnung.
+          </p>
+          <p className="mb-4">
+            <strong>Wichtiger Hinweis:</strong> Nutzer sind dafür verantwortlich, die KI-Systeme nicht für
+            Anwendungen einzusetzen, die nach Art. 5 EU AI Act verboten sind (z.B. Social Scoring,
+            biometrische Echtzeit-Fernidentifizierung im öffentlichen Raum, Manipulation).
+          </p>
+
+          <h3 className="text-xl font-semibold mb-3 mt-6">Transparenzmaßnahmen (Art. 50 EU AI Act)</h3>
+          <ul className="list-disc pl-6 mb-4 space-y-2">
+            <li><strong>Kennzeichnung:</strong> Alle KI-generierten Inhalte werden automatisch mit
+            Metadaten versehen (ai_generated=true, Zeitstempel, Content-Hash)</li>
+            <li><strong>HTTP-Header:</strong> API-Antworten enthalten X-AI-Generated und weitere
+            Transparenz-Header</li>
+            <li><strong>Provenienz:</strong> Jede Generierung erhält eine eindeutige ID zur Nachverfolgung</li>
+            <li><strong>UI-Hinweise:</strong> Im Admin-Playground werden Nutzer vor der Interaktion über
+            das KI-System informiert</li>
+          </ul>
+
+          <h3 className="text-xl font-semibold mb-3 mt-6">Kontakt für KI-bezogene Anfragen</h3>
+          <div className="bg-muted p-4 rounded-lg">
+            <p className="mb-2"><strong>KI-Compliance:</strong> <a href="mailto:ai-compliance@ai-orchestra.de" className="text-primary hover:underline">ai-compliance@ai-orchestra.de</a></p>
+            <p className="text-sm text-muted-foreground">
+              Für Fragen zur Einhaltung des EU AI Act, Transparenzanforderungen und KI-Ethik.
+            </p>
+          </div>
+        </section>
+
         <section className="mb-8">
           <h2 className="text-2xl font-semibold mb-4">Bildnachweise</h2>
           <p className="mb-4">

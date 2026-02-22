@@ -10,14 +10,14 @@ export default async function Layout({ children }: { children: React.ReactNode }
     redirect('/login')
   }
 
-  // Check admin role
-  const { data: profile } = await supabase
-    .from('users')
-    .select('role')
-    .eq('id', user.id)
-    .single<{ role: string }>()
+  // Check admin role from app_metadata (set via Supabase Admin API)
+  // app_metadata is the standard place for roles in Supabase Auth
+  const userRole = user.app_metadata?.role || 'user'
+  const allowedRoles = ['admin', 'superadmin']
+  const hasAdminAccess = allowedRoles.includes(userRole)
 
-  if (!profile || !['admin', 'superadmin'].includes(profile.role)) {
+  // Redirect non-admins to dashboard
+  if (!hasAdminAccess) {
     redirect('/dashboard')
   }
 

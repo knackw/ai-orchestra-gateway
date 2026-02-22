@@ -11,18 +11,18 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
       {/* Left side - Branding/Image */}
-      <div className="hidden lg:flex lg:flex-col lg:justify-between bg-gradient-to-br from-primary to-primary/80 p-12 text-primary-foreground">
+      <div className="hidden lg:flex lg:flex-col lg:justify-between bg-gradient-to-br from-primary to-primary/80 p-12 text-primary-foreground min-w-[400px]">
         <div>
-          <Link href="/" className="flex items-center gap-2 text-2xl font-bold">
+          <Link href="/" className="flex items-center gap-2 text-2xl font-bold whitespace-nowrap">
             AI Legal Ops
           </Link>
         </div>
 
         <div className="space-y-4">
-          <h1 className="text-4xl font-bold leading-tight">
+          <h1 className="text-3xl xl:text-4xl font-bold leading-tight">
             KI-gestützte Lösung für rechtliche Prozesse
           </h1>
-          <p className="text-lg text-primary-foreground/80">
+          <p className="text-base xl:text-lg text-primary-foreground/80">
             Sichere, DSGVO-konforme AI-Integration für Ihre Geschäftsprozesse
           </p>
         </div>
@@ -33,8 +33,8 @@ export function AuthLayout({ children, title, subtitle }: AuthLayoutProps) {
       </div>
 
       {/* Right side - Form */}
-      <div className="flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-20 xl:px-24">
-        <div className="mx-auto w-full max-w-sm">
+      <div className="flex flex-col justify-center px-6 py-12 sm:px-8 lg:px-16 xl:px-20">
+        <div className="mx-auto w-full max-w-md">
           <div className="mb-8 lg:hidden">
             <Link href="/" className="inline-flex items-center gap-2 text-xl font-bold">
               AI Legal Ops

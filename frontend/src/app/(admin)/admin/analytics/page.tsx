@@ -1,17 +1,20 @@
 import { getAnalyticsStats, getTopTenants } from '@/lib/actions/admin/analytics'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { DollarSign, TrendingUp, Users, Activity } from 'lucide-react'
+import { DollarSign, TrendingUp, Users, Activity, BarChart3 } from 'lucide-react'
+import { AdminPageHeaderClient } from '@/components/admin/AdminPageHeaderClient'
 
 export default async function AnalyticsPage() {
   const stats = await getAnalyticsStats()
   const topTenants = await getTopTenants(10)
 
   return (
-    <div className="container mx-auto p-6 space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold">Analytics</h1>
-        <p className="text-muted-foreground">Systemweite Analysen und Einblicke</p>
-      </div>
+    <div className="space-y-8">
+      <AdminPageHeaderClient
+        title="Analytics"
+        description="Systemweite Analysen und Einblicke"
+        helpPage="analytics"
+        icon={<BarChart3 className="h-6 w-6" />}
+      />
 
       {/* KPI Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">

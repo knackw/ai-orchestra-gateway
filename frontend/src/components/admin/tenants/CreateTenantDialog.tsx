@@ -26,9 +26,10 @@ import { toast } from 'sonner'
 interface CreateTenantDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  onSuccess?: () => void | Promise<void>
 }
 
-export function CreateTenantDialog({ open, onOpenChange }: CreateTenantDialogProps) {
+export function CreateTenantDialog({ open, onOpenChange, onSuccess }: CreateTenantDialogProps) {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [formData, setFormData] = useState({
@@ -53,6 +54,9 @@ export function CreateTenantDialog({ open, onOpenChange }: CreateTenantDialogPro
         plan: 'starter',
         initial_credits: 1000,
       })
+      if (onSuccess) {
+        await onSuccess()
+      }
     } catch (error) {
       toast.error('Fehler beim Erstellen des Mandanten')
       console.error(error)

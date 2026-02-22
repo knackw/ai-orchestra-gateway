@@ -1,13 +1,11 @@
-import { Metadata } from 'next';
+'use client'
+
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Auftragsverarbeitungsvertrag (AVV) | AI Legal Ops Gateway',
-  description: 'DSGVO-konformer Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO für AI Legal Ops Gateway.',
-};
+// Metadata moved to layout or separate generateMetadata function for client components
 
 export default function AVVPage() {
-  const lastUpdated = '08.12.2025';
+  const lastUpdated = '04.01.2026';
 
   return (
     <div className="container mx-auto max-w-4xl py-12">
@@ -75,6 +73,9 @@ export default function AVVPage() {
           <a href="#nachweis" className="block text-sm text-primary hover:underline">
             10. Nachweispflichten
           </a>
+          <a href="#ki-regelungen" className="block text-sm text-primary hover:underline">
+            11. KI-spezifische Regelungen (EU AI Act)
+          </a>
         </nav>
       </div>
 
@@ -111,7 +112,7 @@ export default function AVVPage() {
           <p>
             Dieser Vertrag regelt die Rechte und Pflichten der Vertragsparteien bei der
             Verarbeitung personenbezogener Daten im Rahmen der Nutzung des AI Legal Ops
-            Gateway (nachfolgend "Plattform"). Der Auftragnehmer verarbeitet personenbezogene
+            Gateway (nachfolgend &quot;Plattform&quot;). Der Auftragnehmer verarbeitet personenbezogene
             Daten ausschließlich im Auftrag und nach Weisung des Auftraggebers.
           </p>
 
@@ -437,7 +438,7 @@ export default function AVVPage() {
 
           <p className="mt-4">
             <strong>Hinweis:</strong> Die aktuelle Liste ist jederzeit im Dashboard unter
-            "Einstellungen → Unterauftragnehmer" einsehbar.
+            &quot;Einstellungen → Unterauftragnehmer&quot; einsehbar.
           </p>
 
           <h3 className="mb-2 text-xl font-semibold">7.3 Verpflichtungen</h3>
@@ -582,6 +583,195 @@ export default function AVVPage() {
           <ul>
             <li>ISO 27001 (Informationssicherheit) - über Hosting-Provider</li>
             <li>SOC 2 Type II (geplant für 2026)</li>
+          </ul>
+        </section>
+
+        <section id="ki-regelungen" className="mb-8">
+          <h2 className="mb-4 text-2xl font-bold">
+            11. KI-spezifische Regelungen (EU AI Act Compliance)
+          </h2>
+
+          <div className="mb-6 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950">
+            <p className="text-sm text-blue-800 dark:text-blue-200">
+              <strong>Hinweis:</strong> Die nachfolgenden Regelungen ergänzen die DSGVO-Bestimmungen
+              dieses AVV um spezifische Anforderungen gemäß der Verordnung (EU) 2024/1689
+              (EU AI Act), insbesondere hinsichtlich Transparenz (Art. 50) und
+              Verantwortlichkeiten bei KI-generierten Inhalten.
+            </p>
+          </div>
+
+          <h3 className="mb-2 text-xl font-semibold">11.1 Ausschluss der Verwendung für KI-Training</h3>
+          <p>
+            Der Auftragnehmer sichert zu, dass:
+          </p>
+          <ul>
+            <li>
+              <strong>Keine Trainingsdaten:</strong> Sämtliche vom Auftraggeber übermittelten Daten
+              (Prompts, Inhaltsdaten, API-Anfragen) werden <strong>nicht</strong> zum Training,
+              Feintuning oder zur Verbesserung von KI-Modellen verwendet.
+            </li>
+            <li>
+              <strong>Vertragliche Absicherung mit Unterauftragnehmern:</strong> Gleichlautende
+              Verpflichtungen wurden mit allen eingesetzten KI-Providern (Unterauftragnehmern)
+              vertraglich vereinbart. Insbesondere:
+              <ul className="mt-2 ml-4">
+                <li>
+                  Anthropic: Zero Data Retention Policy für API-Nutzung
+                </li>
+                <li>
+                  Scaleway: Keine Verwendung für Modelltraining (EU-Hosting)
+                </li>
+                <li>
+                  Google Vertex AI: Enterprise-Vereinbarung ohne Datennutzung für Training
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Technische Maßnahmen:</strong> Durch den Privacy Shield werden personenbezogene
+              Daten vor der Übermittlung an KI-Provider pseudonymisiert, sodass selbst bei
+              hypothetischer Verletzung dieser Zusicherung keine identifizierbaren
+              personenbezogenen Daten betroffen wären.
+            </li>
+            <li>
+              <strong>Audit-Recht:</strong> Der Auftraggeber hat das Recht, Nachweise über die
+              Einhaltung dieser Verpflichtung anzufordern, einschließlich relevanter
+              Vertragsauszüge mit Unterauftragnehmern.
+            </li>
+          </ul>
+
+          <h3 className="mb-2 mt-6 text-xl font-semibold">11.2 Haftung für KI-generierte Inhalte</h3>
+          <p>
+            Die Haftung für KI-generierte Inhalte wird wie folgt geregelt:
+          </p>
+
+          <h4 className="mb-2 mt-4 text-lg font-semibold">11.2.1 Haftungsausschluss für Inhalte</h4>
+          <p>
+            Der Auftragnehmer haftet <strong>nicht</strong> für:
+          </p>
+          <ul>
+            <li>
+              Die sachliche Richtigkeit, Vollständigkeit oder Angemessenheit von KI-generierten
+              Antworten
+            </li>
+            <li>
+              Entscheidungen, die der Auftraggeber oder dessen Endnutzer auf Basis von
+              KI-generierten Inhalten treffen
+            </li>
+            <li>
+              Schäden, die durch die Verwendung von KI-generierten Inhalten in kritischen
+              oder hochriskanten Anwendungsbereichen entstehen
+            </li>
+            <li>
+              Urheberrechtsverletzungen in KI-generierten Inhalten, soweit diese durch die
+              zugrunde liegenden KI-Modelle der Unterauftragnehmer verursacht werden
+            </li>
+          </ul>
+
+          <h4 className="mb-2 mt-4 text-lg font-semibold">11.2.2 Haftung des Auftragnehmers</h4>
+          <p>
+            Der Auftragnehmer haftet für:
+          </p>
+          <ul>
+            <li>
+              Die ordnungsgemäße Funktionalität der technischen Infrastruktur (Gateway, API,
+              Privacy Shield)
+            </li>
+            <li>
+              Die Einhaltung der zugesicherten Datenschutzmaßnahmen gemäß diesem AVV
+            </li>
+            <li>
+              Die Einhaltung der EU AI Act Transparenzpflichten gemäß Art. 50 (Kennzeichnung
+              von KI-generierten Inhalten)
+            </li>
+            <li>
+              Die korrekte Weiterleitung von Anfragen an die konfigurierten KI-Provider
+            </li>
+          </ul>
+
+          <h4 className="mb-2 mt-4 text-lg font-semibold">11.2.3 Pflichten des Auftraggebers</h4>
+          <p>
+            Der Auftraggeber verpflichtet sich:
+          </p>
+          <ul>
+            <li>
+              KI-generierte Inhalte als solche zu kennzeichnen, wenn diese gegenüber Dritten
+              verwendet werden (Art. 50 EU AI Act)
+            </li>
+            <li>
+              Endnutzer darüber zu informieren, wenn sie mit KI-Systemen interagieren
+            </li>
+            <li>
+              Die Plattform nicht für Anwendungen zu nutzen, die gemäß Art. 5 EU AI Act
+              verboten sind (insbesondere: Social Scoring, unterschwellige Manipulation,
+              Ausnutzung von Vulnerabilitäten)
+            </li>
+            <li>
+              Bei Einsatz in hochriskanten Bereichen (gemäß Anhang III EU AI Act) eigenständig
+              die erforderliche Konformitätsbewertung durchzuführen
+            </li>
+            <li>
+              KI-generierte Inhalte vor der Verwendung in kritischen Entscheidungsprozessen
+              angemessen zu überprüfen
+            </li>
+          </ul>
+
+          <h4 className="mb-2 mt-4 text-lg font-semibold">11.2.4 Haftungsbeschränkung</h4>
+          <p>
+            Die Haftung des Auftragnehmers ist in jedem Fall begrenzt auf:
+          </p>
+          <ul>
+            <li>
+              Den Betrag der vom Auftraggeber in den letzten 12 Monaten gezahlten
+              Nutzungsentgelte, maximal jedoch EUR 100.000,00
+            </li>
+            <li>
+              Diese Beschränkung gilt nicht bei Vorsatz, grober Fahrlässigkeit oder
+              Verletzung von Leben, Körper oder Gesundheit
+            </li>
+          </ul>
+
+          <h3 className="mb-2 mt-6 text-xl font-semibold">11.3 Transparenzpflichten (Art. 50 EU AI Act)</h3>
+          <p>
+            Der Auftragnehmer erfüllt die Transparenzanforderungen des EU AI Act durch:
+          </p>
+          <ul>
+            <li>
+              <strong>HTTP-Header:</strong> Alle API-Antworten enthalten den Header
+              <code className="mx-1 rounded bg-muted px-1">X-AI-Generated: true</code> sowie
+              weitere Metadaten zur Nachvollziehbarkeit
+            </li>
+            <li>
+              <strong>Response-Metadaten:</strong> Jede Antwort enthält Felder zur
+              Identifikation des verwendeten Modells, Providers und einen Content-Hash
+              zur Authentizitätsprüfung
+            </li>
+            <li>
+              <strong>Nutzerhinweise:</strong> Im Admin-Bereich werden Nutzer durch
+              permanente Banner darauf hingewiesen, dass sie mit einem KI-System interagieren
+            </li>
+            <li>
+              <strong>Dokumentation:</strong> Die eingesetzten KI-Systeme sind im Impressum
+              und in der technischen Dokumentation vollständig aufgeführt
+            </li>
+          </ul>
+
+          <h3 className="mb-2 mt-6 text-xl font-semibold">11.4 Risikomanagement</h3>
+          <p>
+            Der Auftragnehmer klassifiziert die Plattform als{' '}
+            <strong>GPAI-System mit beschränktem Risiko</strong> (nicht hochriskant) gemäß
+            EU AI Act. Der Auftraggeber ist verantwortlich für:
+          </p>
+          <ul>
+            <li>
+              Die Risikobewertung seiner spezifischen Anwendungsfälle
+            </li>
+            <li>
+              Die Einhaltung branchenspezifischer Regulierungen (z.B. bei medizinischen,
+              rechtlichen oder finanziellen Anwendungen)
+            </li>
+            <li>
+              Die Information der zuständigen Aufsichtsbehörden bei hochriskanten Anwendungen
+            </li>
           </ul>
         </section>
 

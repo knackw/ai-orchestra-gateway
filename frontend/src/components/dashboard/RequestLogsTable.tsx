@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+// useState available for future pagination/filtering
 import {
   Table,
   TableBody,

@@ -16,14 +16,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import {
-  AlertCircle,
-  Check,
-  ChevronRight,
-  Mail,
   Settings,
-  User,
-  Moon,
-  Sun,
   Info,
   CheckCircle2,
   XCircle,
@@ -109,10 +102,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 import { ToastAction } from "@/components/ui/toast"
 import {
-  Tooltip,
-  TooltipContent,
   TooltipProvider,
-  TooltipTrigger,
 } from "@/components/ui/tooltip"
 
 /**
@@ -166,7 +156,7 @@ export function FormExample() {
                     <Input type="email" placeholder="user@example.com" {...field} />
                   </FormControl>
                   <FormDescription>
-                    We'll never share your email with anyone else.
+                    We&apos;ll never share your email with anyone else.
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -411,7 +401,7 @@ export function UserProfileExample() {
             <DialogHeader>
               <DialogTitle>Edit Profile</DialogTitle>
               <DialogDescription>
-                Make changes to your profile here. Click save when you're done.
+                Make changes to your profile here. Click save when you&apos;re done.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">

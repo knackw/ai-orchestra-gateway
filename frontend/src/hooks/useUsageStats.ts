@@ -53,6 +53,7 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
  * SEC-005: Secure fetch helper using Supabase session
  * Replaces localStorage token access with secure session management
  */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function secureFetch(
   endpoint: string,
   options: RequestInit = {}

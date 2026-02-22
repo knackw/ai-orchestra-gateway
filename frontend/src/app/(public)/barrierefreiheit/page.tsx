@@ -1,10 +1,8 @@
-import { Metadata } from 'next';
+'use client'
+
 import Link from 'next/link';
 
-export const metadata: Metadata = {
-  title: 'Erklärung zur Barrierefreiheit | AI Legal Ops Gateway',
-  description: 'Erklärung zur Barrierefreiheit gemäß BITV 2.0 und EU-Richtlinie 2016/2102 für AI Legal Ops Gateway.',
-};
+// Metadata moved to layout or separate generateMetadata function for client components
 
 export default function BarrierefreiheitPage() {
   const lastUpdated = '08.12.2025';
@@ -101,7 +99,7 @@ export default function BarrierefreiheitPage() {
               möglich (Tab, Enter, Escape)
             </li>
             <li>
-              <strong>Skip-Links:</strong> "Zum Hauptinhalt springen"-Links für schnellere
+              <strong>Skip-Links:</strong> &quot;Zum Hauptinhalt springen&quot;-Links für schnellere
               Navigation
             </li>
             <li>
@@ -395,7 +393,7 @@ export default function BarrierefreiheitPage() {
             Barrierefreiheit ist uns wichtig
           </h3>
           <p className="text-sm">
-            Barrierefreiheit ist für uns kein "Nice-to-have", sondern ein fundamentales Recht.
+            Barrierefreiheit ist für uns kein &quot;Nice-to-have&quot;, sondern ein fundamentales Recht.
             Wir sind verpflichtet, unsere digitalen Angebote für alle Menschen zugänglich zu
             machen, unabhängig von körperlichen oder technischen Voraussetzungen.
           </p>

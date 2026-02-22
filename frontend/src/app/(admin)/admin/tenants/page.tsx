@@ -4,13 +4,14 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Plus, Search } from 'lucide-react'
+import { Plus, Search, Building2 } from 'lucide-react'
 import { TenantTable } from '@/components/admin/tenants/TenantTable'
 import { CreateTenantDialog } from '@/components/admin/tenants/CreateTenantDialog'
 import { getTenants, deactivateTenant, activateTenant, deleteTenant, Tenant } from '@/lib/actions/admin/tenants'
 import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent } from '@/components/ui/card'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 
 export default function TenantsPage() {
   const router = useRouter()
@@ -117,19 +118,19 @@ export default function TenantsPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Mandanten</h1>
-          <p className="text-muted-foreground">
-            Verwalten Sie alle Mandanten und ihre Lizenzen
-          </p>
-        </div>
-        <Button onClick={() => setCreateDialogOpen(true)}>
-          <Plus className="mr-2 h-4 w-4" />
-          Mandant erstellen
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Mandanten"
+        description="Verwalten Sie alle Mandanten und ihre Lizenzen"
+        helpPage="tenants"
+        icon={<Building2 className="h-6 w-6" />}
+        actions={
+          <Button onClick={() => setCreateDialogOpen(true)}>
+            <Plus className="mr-2 h-4 w-4" />
+            Mandant erstellen
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>

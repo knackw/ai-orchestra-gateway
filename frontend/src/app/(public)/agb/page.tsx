@@ -22,8 +22,8 @@ export default function AGBPage() {
           <h3 className="text-xl font-semibold mb-3 mt-6">1.1 Anwendungsbereich</h3>
           <p className="mb-4">
             Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge über die Nutzung der
-            KI-Gateway-Dienste der <strong>AI Orchestra Gateway</strong> (nachfolgend "Anbieter" genannt)
-            mit Kunden (nachfolgend "Nutzer" genannt).
+            KI-Gateway-Dienste der <strong>AI Orchestra Gateway</strong> (nachfolgend &quot;Anbieter&quot; genannt)
+            mit Kunden (nachfolgend &quot;Nutzer&quot; genannt).
           </p>
 
           <h3 className="text-xl font-semibold mb-3 mt-6">1.2 Vertragssprache</h3>

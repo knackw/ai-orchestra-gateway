@@ -1,34 +1,36 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Textarea } from '@/components/ui/textarea'
-import { Label } from '@/components/ui/label'
+import { useState, useEffect, useCallback, useRef } from 'react'
+import { Card } from '@/components/ui/card'
+import { generatePlayground, getPlaygroundProviders } from '@/lib/actions/admin/playground'
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { Slider } from '@/components/ui/slider'
-import { Badge } from '@/components/ui/badge'
-import { generatePlayground, PlaygroundResponse } from '@/lib/actions/admin/playground'
-import { getProviders, LLMProvider } from '@/lib/actions/admin/llm-config'
-import { Loader2, Play, Sparkles, Clock, Coins } from 'lucide-react'
+  PlaygroundProvider,
+  PlaygroundResponse,
+  PlaygroundAPIError,
+  PlaygroundErrorCode,
+} from '@/lib/playground-types'
+import { streamPlayground, SSEErrorEvent } from '@/lib/playground-streaming'
+import { Sparkles } from 'lucide-react'
 import { toast } from 'sonner'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { ChatWindow } from '@/components/admin/playground/ChatWindow'
+import { ChatInput } from '@/components/admin/playground/ChatInput'
+import { ConfigPanel } from '@/components/admin/playground/ConfigPanel'
+import { Message } from '@/components/admin/playground/ChatMessage'
 
 export default function PlaygroundPage() {
-  const [providers, setProviders] = useState<LLMProvider[]>([])
+  const [providers, setProviders] = useState<PlaygroundProvider[]>([])
   const [selectedProvider, setSelectedProvider] = useState('')
   const [selectedModel, setSelectedModel] = useState('')
-  const [prompt, setPrompt] = useState('')
+  const [temperature, setTemperature] = useState(0.7)
+  const [maxTokens, setMaxTokens] = useState(1000)
+  const [topP, setTopP] = useState(0.9)
   const [systemPrompt, setSystemPrompt] = useState('')
-  const [temperature, setTemperature] = useState([0.7])
-  const [maxTokens, setMaxTokens] = useState([1000])
   const [loading, setLoading] = useState(false)
-  const [response, setResponse] = useState<PlaygroundResponse | null>(null)
+  const [messages, setMessages] = useState<Message[]>([])
+  const [lastResponse, setLastResponse] = useState<PlaygroundResponse | null>(null)
+  const [streamingEnabled, setStreamingEnabled] = useState(true) // P0 Fix: Enable streaming by default
+  const abortControllerRef = useRef<AbortController | null>(null)
 
   useEffect(() => {
     loadProviders()
@@ -36,7 +38,9 @@ export default function PlaygroundPage() {
 
   const loadProviders = async () => {
     try {
-      const data = await getProviders()
+      // P0 Fix: Use backend API instead of direct DB query
+      // This ensures model catalog is always in sync with backend
+      const data = await getPlaygroundProviders()
       setProviders(data.filter((p) => p.is_active))
     } catch (error) {
       toast.error('Fehler beim Laden der Provider')
@@ -44,250 +48,268 @@ export default function PlaygroundPage() {
     }
   }
 
-  const selectedProviderData = providers.find((p) => p.id === selectedProvider)
-  const availableModels = selectedProviderData?.models?.filter((m) => m.is_active) || []
+  const handleProviderChange = (value: string) => {
+    setSelectedProvider(value)
+    setSelectedModel('')
+  }
 
-  const handleGenerate = async () => {
-    if (!selectedProvider || !selectedModel || !prompt.trim()) {
-      toast.error('Bitte füllen Sie alle Pflichtfelder aus')
+  // Handle SSE error events
+  const handleStreamError = useCallback((error: SSEErrorEvent, userMessageId: string) => {
+    switch (error.error_code) {
+      case PlaygroundErrorCode.RATE_LIMITED:
+        toast.error('Rate-Limit erreicht', {
+          description: 'Bitte warten Sie einen Moment und versuchen Sie es erneut.',
+          duration: 5000,
+        })
+        break
+      case PlaygroundErrorCode.CIRCUIT_OPEN:
+        toast.error('Provider temporär nicht verfügbar', {
+          description: 'Der Circuit Breaker ist aktiv. Versuchen Sie einen anderen Provider.',
+          duration: 5000,
+        })
+        break
+      case PlaygroundErrorCode.TIMEOUT:
+        toast.error('Zeitüberschreitung', {
+          description: 'Die Anfrage hat zu lange gedauert. Versuchen Sie es mit weniger Tokens.',
+          duration: 5000,
+        })
+        break
+      case PlaygroundErrorCode.INVALID_PROVIDER:
+      case PlaygroundErrorCode.INVALID_MODEL:
+        toast.error('Ungültige Konfiguration', {
+          description: error.message,
+          duration: 5000,
+        })
+        break
+      case PlaygroundErrorCode.INSUFFICIENT_CREDITS:
+        toast.error('Unzureichendes Guthaben', {
+          description: 'Bitte laden Sie Ihr Guthaben auf.',
+          duration: 5000,
+        })
+        break
+      default:
+        toast.error('Generierungsfehler', {
+          description: error.message || 'Ein unbekannter Fehler ist aufgetreten.',
+          duration: 5000,
+        })
+    }
+    // Remove the user message on error
+    setMessages((prev) => prev.filter((m) => m.id !== userMessageId))
+  }, [])
+
+  const handleSendMessage = useCallback(async (content: string) => {
+    if (!selectedProvider || !selectedModel) {
+      toast.error('Bitte wahlen Sie einen Provider und ein Modell')
       return
     }
 
-    setLoading(true)
-    setResponse(null)
-
-    try {
-      const result = await generatePlayground({
-        provider: selectedProvider,
-        model: selectedModel,
-        prompt: prompt,
-        system_prompt: systemPrompt || undefined,
-        temperature: temperature[0],
-        max_tokens: maxTokens[0],
-      })
-      setResponse(result)
-      toast.success('Antwort generiert')
-    } catch (error) {
-      toast.error('Fehler beim Generieren')
-      console.error(error)
-    } finally {
-      setLoading(false)
+    // Add user message
+    const userMessageId = `user-${Date.now()}`
+    const userMessage: Message = {
+      id: userMessageId,
+      role: 'user',
+      content,
+      timestamp: new Date(),
     }
+    setMessages((prev) => [...prev, userMessage])
+    setLoading(true)
+
+    const request = {
+      provider: selectedProvider,
+      model: selectedModel,
+      prompt: content,
+      system_prompt: systemPrompt || undefined,
+      temperature,
+      max_tokens: maxTokens,
+      top_p: topP,
+    }
+
+    // P0 Fix: Use streaming mode when enabled
+    if (streamingEnabled) {
+      // Add placeholder assistant message for streaming
+      const assistantMessageId = `assistant-${Date.now()}`
+      const assistantMessage: Message = {
+        id: assistantMessageId,
+        role: 'assistant',
+        content: '',
+        timestamp: new Date(),
+        isStreaming: true,
+      }
+      setMessages((prev) => [...prev, assistantMessage])
+
+      // Create abort controller for this request
+      abortControllerRef.current = new AbortController()
+
+      await streamPlayground(
+        request,
+        {
+          onChunk: (chunk) => {
+            // Append chunk to assistant message
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMessageId
+                  ? { ...m, content: m.content + chunk }
+                  : m
+              )
+            )
+          },
+          onDone: (metadata) => {
+            // Update assistant message with final metadata
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === assistantMessageId
+                  ? {
+                      ...m,
+                      isStreaming: false,
+                      tokens: {
+                        input: metadata.tokens_used.input,
+                        output: metadata.tokens_used.output,
+                      },
+                      model: metadata.model,
+                      provider: metadata.provider,
+                      duration_ms: metadata.duration_ms,
+                      cost: metadata.cost.total_cost,
+                    }
+                  : m
+              )
+            )
+            // Build response for lastResponse state
+            setLastResponse({
+              response: '', // Will be in messages
+              tokens_used: metadata.tokens_used,
+              model: metadata.model,
+              provider: metadata.provider,
+              duration_ms: metadata.duration_ms,
+              cost: metadata.cost,
+              pii_detected: metadata.pii_detected,
+              eu_compliant: metadata.eu_compliant,
+            })
+            setLoading(false)
+          },
+          onError: (error) => {
+            // Remove streaming message on error
+            setMessages((prev) => prev.filter((m) => m.id !== assistantMessageId))
+            handleStreamError(error, userMessageId)
+            setLoading(false)
+          },
+        },
+        abortControllerRef.current.signal
+      )
+    } else {
+      // Non-streaming mode (original implementation)
+      try {
+        const result = await generatePlayground(request)
+
+        // Add assistant message
+        const assistantMessage: Message = {
+          id: `assistant-${Date.now()}`,
+          role: 'assistant',
+          content: result.response,
+          timestamp: new Date(),
+          tokens: {
+            input: result.tokens_used.input,
+            output: result.tokens_used.output,
+          },
+          model: result.model,
+          provider: result.provider,
+          duration_ms: result.duration_ms,
+          cost: result.cost.total_cost,
+        }
+        setMessages((prev) => [...prev, assistantMessage])
+        setLastResponse(result)
+      } catch (error) {
+        // Specific error code handling
+        if (error instanceof PlaygroundAPIError) {
+          handleStreamError(
+            {
+              type: 'error',
+              error_code: error.errorCode,
+              message: error.message,
+            },
+            userMessageId
+          )
+        } else {
+          toast.error('Fehler beim Generieren der Antwort')
+          setMessages((prev) => prev.filter((m) => m.id !== userMessageId))
+        }
+        console.error(error)
+      } finally {
+        setLoading(false)
+      }
+    }
+  }, [selectedProvider, selectedModel, systemPrompt, temperature, maxTokens, topP, streamingEnabled, handleStreamError])
+
+  const handleClearChat = () => {
+    // Abort any ongoing stream
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort()
+      abortControllerRef.current = null
+    }
+    setMessages([])
+    setLastResponse(null)
+    setLoading(false)
   }
 
+  const handleAbortStream = useCallback(() => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort()
+      abortControllerRef.current = null
+      // Remove the streaming message
+      setMessages((prev) => prev.filter((m) => !m.isStreaming))
+      setLoading(false)
+      toast.info('Generierung abgebrochen')
+    }
+  }, [])
+
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-          <Sparkles className="h-8 w-8" />
-          AI Playground
-        </h1>
-        <p className="text-muted-foreground mt-2">
-          Testen Sie verschiedene AI-Modelle und Parameter
-        </p>
-      </div>
+    <div className="h-[calc(100vh-10rem)] flex flex-col">
+      <AdminPageHeader
+        title="AI Playground"
+        description="Testen Sie verschiedene AI-Modelle mit Chat-Interface"
+        helpPage="playground"
+        icon={<Sparkles className="h-6 w-6" />}
+      />
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        {/* Configuration Panel */}
-        <div className="lg:col-span-1">
-          <Card>
-            <CardHeader>
-              <CardTitle>Konfiguration</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label>Provider</Label>
-                <Select
-                  value={selectedProvider}
-                  onValueChange={(value) => {
-                    setSelectedProvider(value)
-                    setSelectedModel('')
-                  }}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Provider auswählen" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {providers.map((provider) => (
-                      <SelectItem key={provider.id} value={provider.id}>
-                        {provider.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+      <div className="flex-1 grid gap-4 lg:grid-cols-[1fr_380px] mt-4 min-h-0">
+        {/* Chat Area */}
+        <Card className="flex flex-col min-h-0 overflow-hidden">
+          <ChatWindow
+            messages={messages}
+            isLoading={loading}
+            className="flex-1 min-h-0"
+            modelName={selectedModel || undefined}
+            providerName={selectedProvider || undefined}
+          />
+          <ChatInput
+            onSend={handleSendMessage}
+            onClear={handleClearChat}
+            onAbort={handleAbortStream}
+            isLoading={loading}
+            isStreaming={messages.some((m) => m.isStreaming)}
+            disabled={!selectedProvider || !selectedModel}
+          />
+        </Card>
 
-              <div className="space-y-2">
-                <Label>Modell</Label>
-                <Select
-                  value={selectedModel}
-                  onValueChange={setSelectedModel}
-                  disabled={!selectedProvider}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Modell auswählen" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {availableModels.map((model) => (
-                      <SelectItem key={model.id} value={model.name}>
-                        {model.display_name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex justify-between">
-                  <Label>Temperature</Label>
-                  <span className="text-sm text-muted-foreground">{temperature[0]}</span>
-                </div>
-                <Slider
-                  value={temperature}
-                  onValueChange={setTemperature}
-                  min={0}
-                  max={2}
-                  step={0.1}
-                />
-                <p className="text-xs text-muted-foreground">
-                  Niedrig: konservativ, Hoch: kreativ
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                <div className="flex justify-between">
-                  <Label>Max Tokens</Label>
-                  <span className="text-sm text-muted-foreground">{maxTokens[0]}</span>
-                </div>
-                <Slider
-                  value={maxTokens}
-                  onValueChange={setMaxTokens}
-                  min={100}
-                  max={4000}
-                  step={100}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label>System Prompt (optional)</Label>
-                <Textarea
-                  value={systemPrompt}
-                  onChange={(e) => setSystemPrompt(e.target.value)}
-                  placeholder="z.B. Du bist ein hilfreicher Assistent..."
-                  rows={3}
-                />
-              </div>
-
-              <Button
-                onClick={handleGenerate}
-                disabled={loading || !selectedProvider || !selectedModel || !prompt.trim()}
-                className="w-full"
-              >
-                {loading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Generiert...
-                  </>
-                ) : (
-                  <>
-                    <Play className="mr-2 h-4 w-4" />
-                    Generieren
-                  </>
-                )}
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Input/Output Panel */}
-        <div className="lg:col-span-2 space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Prompt</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Textarea
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-                placeholder="Geben Sie hier Ihren Prompt ein..."
-                rows={8}
-              />
-            </CardContent>
-          </Card>
-
-          {response && (
-            <>
-              <Card>
-                <CardHeader>
-                  <CardTitle>Antwort</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="bg-muted p-4 rounded-lg">
-                    <pre className="whitespace-pre-wrap font-mono text-sm">
-                      {response.response}
-                    </pre>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <CardTitle>Metriken</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div>
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-                        <Coins className="h-4 w-4" />
-                        Input Tokens
-                      </div>
-                      <div className="text-2xl font-bold">
-                        {response.tokens_used.input.toLocaleString()}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-                        <Coins className="h-4 w-4" />
-                        Output Tokens
-                      </div>
-                      <div className="text-2xl font-bold">
-                        {response.tokens_used.output.toLocaleString()}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-                        <Clock className="h-4 w-4" />
-                        Duration
-                      </div>
-                      <div className="text-2xl font-bold">
-                        {(response.duration_ms / 1000).toFixed(2)}s
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
-                        <Coins className="h-4 w-4" />
-                        Cost
-                      </div>
-                      <div className="text-2xl font-bold">
-                        €{response.cost.total_cost.toFixed(4)}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 pt-4 border-t">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Badge>{response.provider}</Badge>
-                      <Badge variant="outline">{response.model}</Badge>
-                    </div>
-                    <div className="text-xs text-muted-foreground space-y-1">
-                      <div>Input Cost: €{response.cost.input_cost.toFixed(6)}</div>
-                      <div>Output Cost: €{response.cost.output_cost.toFixed(6)}</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </>
-          )}
+        {/* Config Panel */}
+        <div className="min-h-0 overflow-auto">
+          <ConfigPanel
+            providers={providers}
+            selectedProvider={selectedProvider}
+            selectedModel={selectedModel}
+            temperature={temperature}
+            maxTokens={maxTokens}
+            topP={topP}
+            systemPrompt={systemPrompt}
+            streamingEnabled={streamingEnabled}
+            onProviderChange={handleProviderChange}
+            onModelChange={setSelectedModel}
+            onTemperatureChange={setTemperature}
+            onMaxTokensChange={setMaxTokens}
+            onTopPChange={setTopP}
+            onSystemPromptChange={setSystemPrompt}
+            onStreamingChange={setStreamingEnabled}
+            lastResponse={lastResponse}
+          />
         </div>
       </div>
     </div>

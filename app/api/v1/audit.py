@@ -69,6 +69,14 @@ EVENT_CATEGORIES = {
         "CSRF_TOKEN_MISMATCH",
         "INVALID_SESSION",
     ],
+    "privacy": [
+        "PRIVACY_TEST",
+        "PII_DETECTED",
+        "PII_SANITIZED",
+        "PRIVACY_SETTINGS_CHANGE",
+        "DATA_EXPORT_REQUEST",
+        "DATA_DELETION_REQUEST",
+    ],
 }
 
 # Flatten for validation

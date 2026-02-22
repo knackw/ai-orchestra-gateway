@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { X, Settings, Type, Contrast, Zap, Palette, Link as LinkIcon, Focus } from 'lucide-react';
+import { X, Settings, Type, Contrast, Zap, Link as LinkIcon, Focus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FocusTrap } from '@/lib/a11y/focus-trap';
 

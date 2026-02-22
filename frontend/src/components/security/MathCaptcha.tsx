@@ -73,9 +73,11 @@ export function MathCaptcha({
   disabled = false,
   className = ''
 }: MathCaptchaProps) {
-  const [question, setQuestion] = useState(() => generateQuestion())
+  // Initialize with null to avoid hydration mismatch - question generated client-side only
+  const [question, setQuestion] = useState<{ num1: number; num2: number; operation: Operation; answer: number } | null>(null)
   const [userAnswer, setUserAnswer] = useState('')
   const [hasAttempted, setHasAttempted] = useState(false)
+  const [mounted, setMounted] = useState(false)
 
   const regenerateQuestion = useCallback(() => {
     setQuestion(generateQuestion())
@@ -85,17 +87,18 @@ export function MathCaptcha({
   }, [onVerify])
 
   useEffect(() => {
-    // Generate new question on mount
-    regenerateQuestion()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+    // Generate question only on client-side to avoid hydration mismatch
+    setMounted(true)
+    setQuestion(generateQuestion())
+  }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
     setUserAnswer(value)
     setHasAttempted(true)
 
-    // Only verify if user has entered something
-    if (value.trim() !== '') {
+    // Only verify if user has entered something and question exists
+    if (value.trim() !== '' && question) {
       const isCorrect = parseInt(value, 10) === question.answer
       onVerify(isCorrect)
     } else {
@@ -103,8 +106,49 @@ export function MathCaptcha({
     }
   }
 
-  const isCorrect = hasAttempted && parseInt(userAnswer, 10) === question.answer
-  const isIncorrect = hasAttempted && userAnswer.trim() !== '' && parseInt(userAnswer, 10) !== question.answer
+  const isCorrect = hasAttempted && question && parseInt(userAnswer, 10) === question.answer
+  const isIncorrect = hasAttempted && question && userAnswer.trim() !== '' && parseInt(userAnswer, 10) !== question.answer
+
+  // Show loading placeholder until mounted (prevents hydration mismatch)
+  if (!mounted || !question) {
+    return (
+      <div className={`space-y-2 ${className}`}>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="captcha-answer">{label}</Label>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled
+            className="h-8 px-2 text-muted-foreground"
+            title="Neue Aufgabe"
+          >
+            <RefreshCw className="h-4 w-4" />
+          </Button>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-lg font-mono bg-muted px-3 py-2 rounded-md select-none">
+            <span className="w-4">-</span>
+            <span>+</span>
+            <span className="w-4">-</span>
+            <span>=</span>
+          </div>
+          <Input
+            id="captcha-answer"
+            type="number"
+            value=""
+            onChange={() => {}}
+            className="w-20 text-center"
+            disabled
+            autoComplete="off"
+          />
+        </div>
+        <p id="captcha-hint" className="text-xs text-muted-foreground">
+          Bitte lösen Sie die Rechenaufgabe, um fortzufahren.
+        </p>
+      </div>
+    )
+  }
 
   return (
     <div className={`space-y-2 ${className}`}>
@@ -148,7 +192,7 @@ export function MathCaptcha({
         />
       </div>
       <p id="captcha-hint" className="text-xs text-muted-foreground">
-        Bitte losen Sie die Rechenaufgabe, um fortzufahren.
+        Bitte lösen Sie die Rechenaufgabe, um fortzufahren.
       </p>
       {isIncorrect && (
         <p className="text-sm text-destructive">

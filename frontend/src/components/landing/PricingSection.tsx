@@ -1,8 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
-import { Check, Sparkles, Zap } from 'lucide-react'
+import { Check, Sparkles, Zap, Clock } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import {
@@ -14,6 +13,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
+import { useToast } from '@/hooks/use-toast'
 
 const pricingTiers = [
   {
@@ -84,18 +84,33 @@ const pricingTiers = [
 ]
 
 export function PricingSection() {
+  const { toast } = useToast()
+
+  const handleBetaClick = () => {
+    toast({
+      title: 'Beta-Phase',
+      description: 'Käufe sind derzeit nicht möglich. Wir befinden uns noch in der geschlossenen Beta-Phase.',
+      duration: 5000,
+    })
+  }
+
   return (
-    <section id="pricing" className="py-20 md:py-32">
+    <section id="pricing" className="py-6 md:py-10">
       <div className="container">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
             Transparente Preise
           </h2>
-          <p className="mb-12 text-lg text-muted-foreground">
+          <p className="mb-4 text-lg text-muted-foreground">
             Wählen Sie den Plan, der zu Ihren Anforderungen passt.
             <br />
             Keine versteckten Kosten. Jederzeit kündbar.
           </p>
+          {/* Beta Notice */}
+          <div className="mb-12 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-800">
+            <Clock className="h-4 w-4" />
+            <span>Coming Soon - Verfügbar nach der Beta-Phase</span>
+          </div>
         </div>
 
         {/* Pricing Cards */}
@@ -167,9 +182,10 @@ export function PricingSection() {
                     tier.highlighted && 'shadow-lg'
                   )}
                   size="lg"
-                  asChild
+                  onClick={handleBetaClick}
+                  disabled
                 >
-                  <Link href={tier.href}>{tier.cta}</Link>
+                  {tier.cta}
                 </Button>
               </CardFooter>
             </Card>

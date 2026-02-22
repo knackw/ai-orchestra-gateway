@@ -35,7 +35,7 @@ import {
 } from '@/components/ui/table'
 import { formatDistanceToNow } from 'date-fns'
 import Link from 'next/link'
-import api from '@/lib/api'
+// import api from '@/lib/api'
 
 // Mock data - will be replaced with API calls
 const usageData = [
@@ -138,7 +138,8 @@ function StatCard({ title, value, description, icon, trend }: StatCardProps) {
 
 export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
-  const [dashboardData, setDashboardData] = useState<any>(null)
+  // Disabled: Will be enabled when API is ready
+  // const [dashboardData, setDashboardData] = useState<Record<string, unknown> | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {

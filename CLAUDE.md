@@ -111,3 +111,4 @@ pytest
 - `GEMINI.md` - Gemini Instructions
 
 **Version:** 2.0 - AI Legal Ops Adaptation
+- Auch bei Google und Github anmeldung muss die Meldung kommen

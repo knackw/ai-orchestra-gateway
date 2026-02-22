@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { Inter } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { AccessibilityProvider } from "@/hooks/use-accessibility";
+import { ErrorTrackingProvider } from "@/components/providers/error-tracking-provider";
+import { GlobalWidgets } from "@/components/providers/global-widgets";
 import { Toaster } from "@/components/ui/toaster";
 import { SkipLink } from "@/components/shared/SkipLink";
-import { AccessibilityPanel } from "@/components/shared/AccessibilityPanel";
+import { TrackingScript } from "@/components/analytics/TrackingScript";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,23 +31,30 @@ export default async function RootLayout({
     <html lang={locale} suppressHydrationWarning>
       <body className={inter.className}>
         <NextIntlClientProvider messages={messages}>
-          <AccessibilityProvider>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="system"
-              enableSystem
-              disableTransitionOnChange
-            >
-              <SkipLink />
-              <main id="main-content">
-                {children}
-              </main>
-              <Toaster />
-              <AccessibilityPanel />
-            </ThemeProvider>
-          </AccessibilityProvider>
+          <ErrorTrackingProvider>
+            <AccessibilityProvider>
+              <ThemeProvider
+                attribute="class"
+                defaultTheme="system"
+                enableSystem
+                disableTransitionOnChange
+              >
+                <SkipLink />
+                <main id="main-content">
+                  {children}
+                </main>
+                <Toaster />
+                <GlobalWidgets />
+                {/* DSGVO-compliant Analytics (no cookies, no IP storage) */}
+                <Suspense fallback={null}>
+                  <TrackingScript />
+                </Suspense>
+              </ThemeProvider>
+            </AccessibilityProvider>
+          </ErrorTrackingProvider>
         </NextIntlClientProvider>
       </body>
     </html>
   );
 }
+

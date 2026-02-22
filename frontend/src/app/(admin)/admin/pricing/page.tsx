@@ -22,9 +22,9 @@ import {
   updatePricing,
   exportPricingCsv,
 } from '@/lib/actions/admin/pricing'
-import { DollarSign, Download, Edit, TrendingUp } from 'lucide-react'
+import { DollarSign, Download, Edit, TrendingUp, Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
-import { Loader2 } from 'lucide-react'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 
 export default function PricingPage() {
   const [pricing, setPricing] = useState<ModelPricing[]>([])
@@ -198,22 +198,19 @@ export default function PricingPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-            <DollarSign className="h-8 w-8" />
-            Model Pricing Management
-          </h1>
-          <p className="text-muted-foreground mt-2">
-            Verwalten Sie Preise und Markup für alle Modelle
-          </p>
-        </div>
-        <Button onClick={handleExport}>
-          <Download className="mr-2 h-4 w-4" />
-          CSV Exportieren
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Model Pricing Management"
+        description="Verwalten Sie Preise und Markup für alle Modelle"
+        helpPage="pricing"
+        icon={<DollarSign className="h-6 w-6" />}
+        actions={
+          <Button onClick={handleExport}>
+            <Download className="mr-2 h-4 w-4" />
+            CSV Exportieren
+          </Button>
+        }
+      />
 
       {/* Summary Cards */}
       <div className="grid gap-4 md:grid-cols-3">

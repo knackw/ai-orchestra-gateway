@@ -13,7 +13,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { useToast } from '@/hooks/use-toast'
 import { loginSchema, type LoginInput } from '@/lib/validations/auth'
-import { signIn, signInWithOAuth } from '@/lib/auth'
+import { signIn } from '@/lib/auth'
 import { MathCaptcha, Honeypot } from '@/components/security'
 
 export function LoginForm() {
@@ -21,8 +21,8 @@ export function LoginForm() {
   const { toast } = useToast()
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false)
-  const [isGithubLoading, setIsGithubLoading] = useState(false)
+  const [isGoogleLoading] = useState(false)
+  const [isGithubLoading] = useState(false)
   const [isCaptchaValid, setIsCaptchaValid] = useState(false)
   const honeypotRef = useRef<HTMLInputElement>(null)
 
@@ -81,23 +81,14 @@ export function LoginForm() {
     }
   }
 
-  const handleOAuthSignIn = async (provider: 'google' | 'github') => {
-    const setProviderLoading = provider === 'google' ? setIsGoogleLoading : setIsGithubLoading
-    setProviderLoading(true)
-
-    try {
-      await signInWithOAuth(provider)
-    } catch (error) {
-      toast({
-        variant: 'destructive',
-        title: 'Anmeldung fehlgeschlagen',
-        description:
-          error instanceof Error
-            ? error.message
-            : 'Ein Fehler ist aufgetreten.',
-      })
-      setProviderLoading(false)
-    }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const handleOAuthSignIn = async (_provider: 'google' | 'github') => {
+    // Beta-Phase: OAuth deaktiviert
+    toast({
+      title: 'Beta-Phase',
+      description: 'Die Anmeldung über Google/GitHub ist derzeit nicht möglich. Wir befinden uns noch in der geschlossenen Beta-Phase.',
+      duration: 5000,
+    })
   }
 
   const isAnyLoading = isLoading || isGoogleLoading || isGithubLoading
@@ -252,15 +243,11 @@ export function LoginForm() {
         </Button>
       </form>
 
-      {/* Sign Up Link */}
-      <div className="text-center text-sm text-slate-600">
-        Noch kein Konto?{' '}
-        <Link
-          href="/signup"
-          className="font-semibold text-primary hover:underline"
-        >
-          Jetzt registrieren
-        </Link>
+      {/* Beta Notice instead of Sign Up Link */}
+      <div className="text-center text-sm text-muted-foreground">
+        <span className="inline-flex items-center gap-1">
+          Geschlossene Beta - Registrierung derzeit nicht möglich
+        </span>
       </div>
     </div>
   )

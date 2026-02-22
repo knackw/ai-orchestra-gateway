@@ -21,9 +21,11 @@ interface UserTableProps {
   data: User[]
   onToggleStatus: (id: string) => void
   onDelete: (id: string) => void
+  onRefresh?: () => void | Promise<void>
 }
 
-export function UserTable({ data, onToggleStatus, onDelete }: UserTableProps) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function UserTable({ data, onToggleStatus, onDelete, onRefresh }: UserTableProps) {
   const [editingUser, setEditingUser] = useState<User | null>(null)
 
   const getRoleBadgeColor = (role: string) => {

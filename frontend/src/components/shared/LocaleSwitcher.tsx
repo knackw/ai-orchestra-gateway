@@ -19,8 +19,10 @@ const locales = [
 export function LocaleSwitcher() {
   const locale = useLocale()
   const router = useRouter()
-  const pathname = usePathname()
-  const t = useTranslations('language')
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const _pathname = usePathname()
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const _t = useTranslations('language')
 
   const switchLocale = (newLocale: string) => {
     // Set cookie to persist locale preference

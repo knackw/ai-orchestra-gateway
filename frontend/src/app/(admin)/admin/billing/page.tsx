@@ -13,6 +13,8 @@ import { toast } from 'sonner'
 import { DataTable } from '@/components/ui/data-table'
 import { ColumnDef } from '@tanstack/react-table'
 import { Badge } from '@/components/ui/badge'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { CreditCard } from 'lucide-react'
 
 export default function AdminBillingPage() {
   const [tenants, setTenants] = useState<Tenant[]>([])
@@ -93,11 +95,13 @@ export default function AdminBillingPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Abrechnungsverwaltung</h1>
-        <p className="text-muted-foreground">Verwalten Sie Rechnungen und Zahlungen</p>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Abrechnungsverwaltung"
+        description="Verwalten Sie Rechnungen und Zahlungen"
+        helpPage="billing"
+        icon={<CreditCard className="h-6 w-6" />}
+      />
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card>

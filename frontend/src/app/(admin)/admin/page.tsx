@@ -1,6 +1,7 @@
 import { getAnalyticsStats } from '@/lib/actions/admin/analytics'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Building2, Key, DollarSign, Activity, Users, AlertCircle } from 'lucide-react'
+import { Building2, Key, DollarSign, Activity, Users, AlertCircle, LayoutDashboard } from 'lucide-react'
+import { AdminPageHeaderClient } from '@/components/admin/AdminPageHeaderClient'
 
 export default async function AdminDashboardPage() {
   const stats = await getAnalyticsStats()
@@ -51,15 +52,13 @@ export default async function AdminDashboardPage() {
   ]
 
   return (
-    <div className="container mx-auto p-6 space-y-8">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
-          <p className="text-muted-foreground">
-            Übersicht über alle System-Metriken und Aktivitäten
-          </p>
-        </div>
-      </div>
+    <div className="space-y-8">
+      <AdminPageHeaderClient
+        title="Admin Dashboard"
+        description="Übersicht über alle System-Metriken und Aktivitäten"
+        helpPage="admin-overview"
+        icon={<LayoutDashboard className="h-6 w-6" />}
+      />
 
       {/* KPI Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

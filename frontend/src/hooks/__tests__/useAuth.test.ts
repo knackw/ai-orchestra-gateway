@@ -30,8 +30,10 @@ import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase/client'
 
 function useAuth() {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [user, setUser] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [session, setSession] = useState<any>(null)
 
   useEffect(() => {
@@ -60,6 +62,7 @@ function useAuth() {
     return auth.signIn(email, password)
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const signup = async (email: string, password: string, metadata?: any) => {
     return auth.signUp(email, password, metadata)
   }
@@ -110,6 +113,7 @@ describe('useAuth', () => {
     mockSignIn.mockResolvedValue({
       user: { id: '123', email: 'test@example.com' },
       session: { access_token: 'token' },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any)
 
     await act(async () => {
@@ -125,6 +129,7 @@ describe('useAuth', () => {
     mockSignUp.mockResolvedValue({
       user: { id: '123', email: 'new@example.com' },
       session: null,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any)
 
     await act(async () => {
@@ -197,6 +202,7 @@ describe('useAuth', () => {
           data: { subscription: { unsubscribe: vi.fn() } },
         })),
       },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any)
 
     const { result } = renderHook(() => useAuth())
@@ -208,8 +214,9 @@ describe('useAuth', () => {
     })
   })
 
-  it('cleans up subscription on unmount', () => {
+  it('cleans up subscription on unmount', async () => {
     const unsubscribeMock = vi.fn()
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { createClient } = require('@/lib/supabase/client')
     const mockCreateClient = vi.mocked(createClient)
 
@@ -222,6 +229,7 @@ describe('useAuth', () => {
           data: { subscription: { unsubscribe: unsubscribeMock } },
         })),
       },
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any)
 
     const { unmount } = renderHook(() => useAuth())

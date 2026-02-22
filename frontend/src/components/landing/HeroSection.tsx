@@ -1,11 +1,10 @@
 'use client'
 
 import * as React from 'react'
-import Link from 'next/link'
-import { ArrowRight, Play, Shield, Server, Zap, Sparkles } from 'lucide-react'
-
-import { Button } from '@/components/ui/button'
+import { Shield, Server, Zap, Sparkles, Info } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useToast } from '@/hooks/use-toast'
+import { WaitlistForm } from './WaitlistForm'
 
 const trustBadges = [
   { icon: Shield, label: 'DSGVO-konform' },
@@ -14,11 +13,17 @@ const trustBadges = [
 ]
 
 export function HeroSection() {
-  const [isVisible, setIsVisible] = React.useState(false)
+  const [isVisible] = React.useState(true)
+  const { toast } = useToast()
 
-  React.useEffect(() => {
-    setIsVisible(true)
-  }, [])
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const handleBetaClick = () => {
+    toast({
+      title: 'Beta-Phase',
+      description: 'Die Registrierung ist derzeit nicht möglich. Wir befinden uns noch in der geschlossenen Beta-Phase.',
+      duration: 5000,
+    })
+  }
 
   return (
     <section className="relative overflow-hidden">
@@ -33,7 +38,7 @@ export function HeroSection() {
       </div>
 
       <div className="container relative">
-        <div className="mx-auto flex max-w-5xl flex-col items-center py-20 text-center md:py-32">
+        <div className="mx-auto flex max-w-5xl flex-col items-center py-8 text-center md:py-12">
           {/* Main content with fade-in animation */}
           <div
             className={cn(
@@ -69,20 +74,15 @@ export function HeroSection() {
               Sichere AI-Integration für europäische Unternehmen.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-              <Button size="lg" asChild className="group">
-                <Link href="/signup">
-                  Kostenlos starten
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/contact">
-                  <Play className="mr-2 h-4 w-4" />
-                  Demo anfragen
-                </Link>
-              </Button>
+            {/* Beta Badge */}
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-800">
+              <Info className="h-4 w-4" />
+              <span>Geschlossene Beta - Registrierung derzeit nicht möglich</span>
+            </div>
+
+            {/* Waitlist Form */}
+            <div className="w-full max-w-md mx-auto">
+              <WaitlistForm variant="compact" />
             </div>
 
             {/* Trust badges */}

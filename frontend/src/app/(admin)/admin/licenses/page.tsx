@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Plus, Search, Filter } from 'lucide-react'
+import { Plus, Search, Filter, Key } from 'lucide-react'
 import {
   getLicenses,
   License,
@@ -19,6 +19,7 @@ import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 
 export default function LicensesPage() {
   const router = useRouter()
@@ -62,9 +63,10 @@ export default function LicensesPage() {
       const query = searchQuery.toLowerCase()
       filtered = filtered.filter(
         (l) =>
-          l.name.toLowerCase().includes(query) ||
+          l.key.toLowerCase().includes(query) ||
           l.id.toLowerCase().includes(query) ||
-          l.api_key?.toLowerCase().includes(query)
+          l.plan?.toLowerCase().includes(query) ||
+          l.tenant?.name?.toLowerCase().includes(query)
       )
     }
 
@@ -131,29 +133,23 @@ export default function LicensesPage() {
     total: licenses.length,
     active: licenses.filter((l) => l.is_active).length,
     inactive: licenses.filter((l) => !l.is_active).length,
-    expiringSoon: licenses.filter((l) => {
-      if (!l.expires_at) return false
-      const daysUntilExpiry = Math.floor(
-        (new Date(l.expires_at).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
-      )
-      return daysUntilExpiry > 0 && daysUntilExpiry <= 30
-    }).length,
+    lowCredits: licenses.filter((l) => l.credits_remaining < 100).length,
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Lizenzen</h1>
-          <p className="text-muted-foreground">
-            Verwalten Sie alle API-Lizenzen und Credits
-          </p>
-        </div>
-        <Button onClick={() => setCreateDialogOpen(true)}>
-          <Plus className="mr-2 h-4 w-4" />
-          Lizenz erstellen
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Lizenzen"
+        description="Verwalten Sie alle API-Lizenzen und Credits"
+        helpPage="licenses"
+        icon={<Key className="h-6 w-6" />}
+        actions={
+          <Button onClick={() => setCreateDialogOpen(true)}>
+            <Plus className="mr-2 h-4 w-4" />
+            Lizenz erstellen
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
@@ -176,8 +172,8 @@ export default function LicensesPage() {
         </Card>
         <Card>
           <CardContent className="p-6">
-            <div className="text-2xl font-bold text-orange-600">{stats.expiringSoon}</div>
-            <div className="text-sm text-muted-foreground">Läuft bald ab</div>
+            <div className="text-2xl font-bold text-orange-600">{stats.lowCredits}</div>
+            <div className="text-sm text-muted-foreground">Niedriges Guthaben</div>
           </CardContent>
         </Card>
       </div>

@@ -15,7 +15,7 @@ const StatsCard = ({
   value: string | number
   trend?: { value: number; isPositive: boolean }
   loading?: boolean
-  icon?: any
+  icon?: React.ComponentType
 }) => {
   if (loading) {
     return (

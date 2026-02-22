@@ -2,9 +2,8 @@ import '@testing-library/jest-dom'
 import { vi } from 'vitest'
 import React from 'react'
 
-// Mock React.use for React 19 compatibility
+// Mock React.use for React 19 compatibility (only if not already available)
 if (!React.use) {
-  // @ts-expect-error - React.use doesn't exist in older React versions
   React.use = vi.fn()
 }
 
@@ -90,6 +89,7 @@ class MockResizeObserver implements ResizeObserver {
   unobserve = vi.fn()
   disconnect = vi.fn()
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   constructor(callback: ResizeObserverCallback) {
     // Store callback for potential test use
   }
@@ -107,6 +107,7 @@ class MockIntersectionObserver implements IntersectionObserver {
   disconnect = vi.fn()
   takeRecords = vi.fn(() => [] as IntersectionObserverEntry[])
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
     // Store callback for potential test use
   }

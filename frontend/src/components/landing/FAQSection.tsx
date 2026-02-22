@@ -53,7 +53,7 @@ export function FAQSection() {
   }
 
   return (
-    <section id="faq" className="py-20 md:py-32">
+    <section id="faq" className="py-6 md:py-10">
       <div className="container">
         <div className="mx-auto max-w-3xl">
           <div className="mb-12 text-center">

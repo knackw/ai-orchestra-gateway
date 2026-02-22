@@ -1,19 +1,29 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Textarea } from '@/components/ui/textarea'
 import { Badge } from '@/components/ui/badge'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { testPrivacyShield, PIIDetectionResult } from '@/lib/actions/admin/privacy'
-import { Shield, AlertTriangle, CheckCircle, Loader2 } from 'lucide-react'
+import { Shield, AlertTriangle, CheckCircle, Loader2, Copy, Hash, Eye } from 'lucide-react'
 import { toast } from 'sonner'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { detectPIIClient, countPIIByType } from '@/lib/privacy-patterns'
 
 export default function PrivacyTestPage() {
   const [inputText, setInputText] = useState('')
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<PIIDetectionResult | null>(null)
+
+  // Client-side PII detection for live preview
+  const clientDetections = useMemo(() => {
+    if (!inputText.trim()) return { detections: [], counts: { email: 0, phone: 0, iban: 0 } }
+    const detections = detectPIIClient(inputText)
+    const counts = countPIIByType(inputText)
+    return { detections, counts }
+  }, [inputText])
 
   const exampleTexts = {
     email: 'Kontaktieren Sie uns unter max.mustermann@example.com für weitere Informationen.',
@@ -51,16 +61,13 @@ export default function PrivacyTestPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
-          <Shield className="h-8 w-8" />
-          Privacy Shield Test Console
-        </h1>
-        <p className="text-muted-foreground mt-2">
-          Testen Sie die PII-Erkennung und -Anonymisierung
-        </p>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Privacy Shield Test Console"
+        description="Testen Sie die PII-Erkennung und -Anonymisierung"
+        helpPage="privacy-shield"
+        icon={<Shield className="h-6 w-6" />}
+      />
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Input Section */}
@@ -108,6 +115,43 @@ export default function PrivacyTestPage() {
               className="font-mono text-sm"
             />
 
+            {/* Live Preview - Client-side detection */}
+            {inputText.trim() && (
+              <div className="space-y-2 p-3 bg-muted/50 rounded-lg">
+                <div className="flex items-center gap-2">
+                  <Eye className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-xs font-medium">Live-Vorschau (Client-Side)</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {clientDetections.counts.email > 0 && (
+                    <Badge variant="destructive" className="text-xs">
+                      {clientDetections.counts.email} Email(s)
+                    </Badge>
+                  )}
+                  {clientDetections.counts.phone > 0 && (
+                    <Badge variant="destructive" className="text-xs">
+                      {clientDetections.counts.phone} Telefon
+                    </Badge>
+                  )}
+                  {clientDetections.counts.iban > 0 && (
+                    <Badge variant="destructive" className="text-xs">
+                      {clientDetections.counts.iban} IBAN
+                    </Badge>
+                  )}
+                  {clientDetections.detections.length === 0 && (
+                    <Badge variant="secondary" className="text-xs">
+                      Keine PII erkannt
+                    </Badge>
+                  )}
+                </div>
+                {clientDetections.detections.length > 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    Dies ist eine Vorab-Erkennung. Klicken Sie auf &quot;Testen&quot; für die vollständige Server-Validierung.
+                  </p>
+                )}
+              </div>
+            )}
+
             <Button
               onClick={handleTest}
               disabled={loading || !inputText.trim()}
@@ -127,6 +171,28 @@ export default function PrivacyTestPage() {
           <CardContent className="space-y-4">
             {result ? (
               <>
+                {/* Request ID Badge */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Hash className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-xs text-muted-foreground">Request-ID:</span>
+                    <code className="text-xs bg-muted px-2 py-0.5 rounded font-mono">
+                      {result.request_id}
+                    </code>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="h-6 px-2"
+                    onClick={() => {
+                      navigator.clipboard.writeText(result.request_id)
+                      toast.success('Request-ID kopiert')
+                    }}
+                  >
+                    <Copy className="h-3 w-3" />
+                  </Button>
+                </div>
+
                 {/* Status Alert */}
                 <Alert variant={result.has_pii ? 'destructive' : 'default'}>
                   {result.has_pii ? (
@@ -136,7 +202,7 @@ export default function PrivacyTestPage() {
                   )}
                   <AlertDescription>
                     {result.has_pii
-                      ? `${result.detections.length} PII-Erkennung(en) gefunden`
+                      ? `${result.detection_count || result.detections.length} PII-Erkennung(en) gefunden`
                       : 'Keine personenbezogenen Daten erkannt'}
                   </AlertDescription>
                 </Alert>
@@ -183,7 +249,7 @@ export default function PrivacyTestPage() {
               <div className="flex items-center justify-center h-96 text-muted-foreground">
                 <div className="text-center">
                   <Shield className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                  <p>Geben Sie Text ein und klicken Sie auf "Testen"</p>
+                  <p>Geben Sie Text ein und klicken Sie auf &quot;Testen&quot;</p>
                 </div>
               </div>
             )}

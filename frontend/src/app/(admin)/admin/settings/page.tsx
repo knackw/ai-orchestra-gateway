@@ -9,6 +9,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Switch } from '@/components/ui/switch'
 import { getSettings, updateSettings, AppSettings } from '@/lib/actions/admin/settings'
 import { toast } from 'sonner'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
+import { Settings } from 'lucide-react'
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<AppSettings | null>(null)
@@ -48,11 +50,13 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold">Systemeinstellungen</h1>
-        <p className="text-muted-foreground">Konfigurieren Sie systemweite Einstellungen</p>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Systemeinstellungen"
+        description="Konfigurieren Sie systemweite Einstellungen"
+        helpPage="settings"
+        icon={<Settings className="h-6 w-6" />}
+      />
 
       <Tabs defaultValue="general" className="space-y-6">
         <TabsList>

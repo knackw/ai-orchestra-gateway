@@ -17,7 +17,8 @@ export function PublicHeader() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  const [language, setLanguage] = useState('de');
+  // Language switching disabled for now - will be re-enabled with i18n
+  // const [language, setLanguage] = useState('de');
 
   const navigation = [
     { name: 'Features', href: '#features' },
@@ -65,7 +66,7 @@ export function PublicHeader() {
 
         {/* Desktop Actions */}
         <div className="hidden md:flex md:items-center md:space-x-2">
-          {/* Language Switcher */}
+          {/* Language Switcher - disabled for now, will be re-enabled with i18n */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -74,11 +75,11 @@ export function PublicHeader() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setLanguage('de')}>
-                🇩🇪 Deutsch
+              <DropdownMenuItem disabled>
+                🇩🇪 Deutsch (Aktiv)
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setLanguage('en')}>
-                🇬🇧 English
+              <DropdownMenuItem disabled>
+                🇬🇧 English (Bald verfügbar)
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -157,11 +158,11 @@ export function PublicHeader() {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem onClick={() => setLanguage('de')}>
-                      🇩🇪 Deutsch
+                    <DropdownMenuItem disabled>
+                      🇩🇪 Deutsch (Aktiv)
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => setLanguage('en')}>
-                      🇬🇧 English
+                    <DropdownMenuItem disabled>
+                      🇬🇧 English (Bald verfügbar)
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

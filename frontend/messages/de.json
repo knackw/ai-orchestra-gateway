@@ -304,7 +304,64 @@
     "paymentMethod": "Zahlungsmethode",
     "updatePayment": "Zahlungsmethode aktualisieren",
     "billingHistory": "Abrechnungsverlauf",
-    "downloadInvoice": "Rechnung herunterladen"
+    "downloadInvoice": "Rechnung herunterladen",
+    "forecast": {
+      "title": "Credit-Prognose",
+      "description": "Basierend auf Ihrem Verbrauch der letzten 30 Tage",
+      "daysRemaining": "Tage verbleibend",
+      "creditsPerDay": "Credits/Tag",
+      "currentBalance": "Aktuelles Guthaben",
+      "dailyUsage": "Tagesverbrauch",
+      "confidence": "Konfidenz",
+      "today": "Heute",
+      "indefinite": "Unbegrenzt",
+      "topUp": "Jetzt aufladen",
+      "status": {
+        "healthy": "Gesund",
+        "warning": "Niedrig",
+        "critical": "Kritisch"
+      }
+    },
+    "lowCreditBanner": {
+      "dismiss": "Schließen",
+      "topUp": "Jetzt aufladen",
+      "warning": {
+        "title": "Guthaben wird knapp",
+        "message": "Noch ca. {days} Tage Guthaben verbleibend."
+      },
+      "critical": {
+        "title": "Achtung! Guthaben fast aufgebraucht",
+        "message": "Nur noch {days} Tage Guthaben verbleibend."
+      }
+    },
+    "invoices": {
+      "title": "Rechnungen",
+      "description": "Ihre Rechnungen ansehen und herunterladen",
+      "empty": {
+        "title": "Noch keine Rechnungen",
+        "description": "Rechnungen erscheinen hier nach Ihrem ersten Kauf."
+      },
+      "columns": {
+        "number": "Rechnung",
+        "date": "Datum",
+        "credits": "Credits",
+        "amount": "Betrag",
+        "status": "Status",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "draft": "Entwurf",
+        "pending": "Ausstehend",
+        "paid": "Bezahlt",
+        "overdue": "Überfällig",
+        "cancelled": "Storniert",
+        "refunded": "Erstattet"
+      },
+      "actions": {
+        "download": "PDF herunterladen",
+        "view": "Details anzeigen"
+      }
+    }
   },
   "settings": {
     "title": "Einstellungen",
@@ -354,5 +411,281 @@
     "apiReference": "API-Referenz",
     "support": "Support",
     "status": "Status"
+  },
+  "marketing": {
+    "social": {
+      "aiAssistant": {
+        "button": "KI-Assistent",
+        "dialog": {
+          "title": "KI-Assistent"
+        },
+        "loading": "KI analysiert Ihren Text...",
+        "result": "Ergebnis",
+        "optimized": "Optimiert",
+        "hashtags": "Empfohlene Hashtags",
+        "info": "Sie können den Text vor dem Übernehmen noch anpassen.",
+        "regenerate": "Neu generieren",
+        "copy": "Kopieren",
+        "copied": "Kopiert!",
+        "apply": "Übernehmen",
+        "actions": {
+          "improve": "Text verbessern",
+          "improveDesc": "KI optimiert Stil und Engagement",
+          "hashtags": "Hashtags vorschlagen",
+          "hashtagsDesc": "Relevante Hashtags generieren",
+          "optimize": "Für Plattform optimieren",
+          "optimizeDesc": "Für die Plattform anpassen",
+          "shorten": "Kürzen",
+          "shortenDesc": "Text auf das Wesentliche reduzieren",
+          "expand": "Erweitern",
+          "expandDesc": "Mehr Details hinzufügen",
+          "translate": "Übersetzen",
+          "translateDesc": "Ins Englische übersetzen"
+        }
+      }
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Willkommen bei AI Orchestra Gateway",
+      "description": "Ihr einheitliches Gateway zu den besten KI-Modellen der Welt mit Enterprise-Sicherheit.",
+      "getStarted": "Loslegen",
+      "skip": "Überspringen"
+    },
+    "welcomeModal": {
+      "skip": "Überspringen",
+      "back": "Zurück",
+      "next": "Weiter",
+      "getStarted": "Loslegen",
+      "progressLabel": "Schritt {current} von {total}",
+      "featuresLabel": "Hauptfunktionen",
+      "slideIndicatorsLabel": "Slide-Navigation",
+      "goToSlide": "Zu Slide {slide} wechseln",
+      "skipAriaLabel": "Onboarding überspringen",
+      "backAriaLabel": "Zum vorherigen Slide",
+      "nextAriaLabel": "Zum nächsten Slide",
+      "getStartedAriaLabel": "Onboarding abschließen und loslegen",
+      "slides": {
+        "welcome": {
+          "title": "Willkommen bei AI Orchestra Gateway",
+          "description": "Ihr einheitliches Gateway zu den besten KI-Modellen der Welt mit Enterprise-Sicherheit und Datenschutz.",
+          "feature1": "Multi-Provider-Support (Anthropic, Google, Scaleway)",
+          "feature2": "EU-gehostete Datenresidenz",
+          "feature3": "Integrierter PII-Schutz"
+        },
+        "apiKey": {
+          "title": "Erstellen Sie Ihren API Key",
+          "description": "Generieren Sie in Sekunden einen sicheren API Key. Ein Key für alle Provider.",
+          "feature1": "Ein Key für alle KI-Anbieter",
+          "feature2": "Anpassbare Rate Limits",
+          "feature3": "Nutzungsverfolgung pro Key"
+        },
+        "playground": {
+          "title": "Testen Sie den Playground",
+          "description": "Testen Sie KI-Modelle sofort, ohne Code zu schreiben. Vergleichen Sie Antworten verschiedener Anbieter.",
+          "feature1": "Echtzeit-Streaming-Antworten",
+          "feature2": "Modellvergleich nebeneinander",
+          "feature3": "Prompts speichern und teilen"
+        },
+        "dashboard": {
+          "title": "Überwachen Sie Ihre Nutzung",
+          "description": "Verfolgen Sie Kosten, Nutzung und Leistung in Echtzeit mit unserem umfassenden Dashboard.",
+          "feature1": "Kostenaufschlüsselung nach Anbieter",
+          "feature2": "Latenz-Metriken für Anfragen",
+          "feature3": "Guthaben-Verfolgung"
+        }
+      }
+    },
+    "steps": {
+      "welcome": {
+        "title": "Willkommen",
+        "description": "Lernen Sie AI Orchestra Gateway kennen"
+      },
+      "apiKey": {
+        "title": "API Key erstellen",
+        "description": "Generieren Sie Ihren ersten API-Schlüssel"
+      },
+      "playground": {
+        "title": "Playground testen",
+        "description": "Senden Sie Ihre erste KI-Anfrage"
+      },
+      "dashboard": {
+        "title": "Dashboard erkunden",
+        "description": "Nutzung und Analytik einsehen"
+      },
+      "plan": {
+        "title": "Plan wählen",
+        "description": "Wählen Sie einen Preisplan"
+      }
+    },
+    "progress": {
+      "title": "Erste Schritte",
+      "complete": "Setup abschließen",
+      "description": "Folgen Sie diesen Schritten, um AI Orchestra Gateway optimal zu nutzen",
+      "skipOnboarding": "Onboarding überspringen"
+    },
+    "emptyStates": {
+      "dashboard": {
+        "title": "Noch keine Aktivität",
+        "description": "Erstellen Sie Ihren ersten API Key und senden Sie eine Anfrage über den Playground."
+      },
+      "apiKeys": {
+        "title": "Keine API-Schlüssel",
+        "description": "Erstellen Sie Ihren ersten API Key, um Anfragen an KI-Anbieter zu senden."
+      },
+      "usage": {
+        "title": "Keine Nutzungsdaten",
+        "description": "Sie haben noch keine API-Anfragen gesendet. Testen Sie den Playground, um Ihre Nutzungsstatistiken zu sehen."
+      },
+      "billing": {
+        "title": "Kein aktiver Plan",
+        "description": "Wählen Sie einen Plan, um mehr Credits und Funktionen freizuschalten."
+      }
+    },
+    "apiKeyWizard": {
+      "stepLabel": "Schritt {step} von {total}",
+      "later": "Später",
+      "back": "Zurück",
+      "getStarted": "Los geht's",
+      "creating": "Erstelle...",
+      "createKey": "Key erstellen",
+      "continue": "Weiter",
+      "copyFirst": "Key kopieren um fortzufahren",
+      "intro": {
+        "title": "Erstellen Sie Ihren ersten API Key",
+        "description": "Mit API Keys können Sie auf alle KI-Modelle über eine einheitliche Schnittstelle zugreifen.",
+        "feature1": "Ein Key für alle KI-Anbieter",
+        "feature2": "Sicher und verschlüsselt",
+        "feature3": "Nutzung pro Key verfolgen"
+      },
+      "name": {
+        "title": "Benennen Sie Ihren API Key",
+        "description": "Geben Sie Ihrem Key einen beschreibenden Namen, damit Sie ihn später identifizieren können.",
+        "label": "Key-Name",
+        "placeholder": "z.B. Produktions-Key, Entwicklungs-Key",
+        "hint": "Tipp: Verwenden Sie Namen wie \"Produktion\", \"Testing\" oder \"Meine App\""
+      },
+      "created": {
+        "title": "API Key erstellt!",
+        "description": "Ihr API Key ist bereit. Kopieren Sie ihn jetzt - Sie werden ihn nicht erneut sehen können!",
+        "warning": "Speichern Sie diesen Key sicher! Er wird nur einmal angezeigt.",
+        "keyLabel": "Ihr API Key"
+      },
+      "nextSteps": {
+        "title": "Was kommt als Nächstes?",
+        "description": "Testen Sie Ihren neuen API Key im Playground oder beginnen Sie mit der Integration in Ihre App.",
+        "playground": "Playground testen",
+        "playgroundDesc": "Senden Sie Ihre erste KI-Anfrage ohne zu programmieren",
+        "dashboard": "Zum Dashboard",
+        "dashboardDesc": "Verwalten Sie Ihre Keys und sehen Sie die Nutzung"
+      },
+      "success": {
+        "created": "Erfolg!",
+        "createdDesc": "Ihr API Key wurde erstellt",
+        "copied": "Kopiert!",
+        "copiedDesc": "API Key in Zwischenablage kopiert"
+      },
+      "error": {
+        "noName": "Fehler",
+        "noNameDesc": "Bitte geben Sie einen Namen für Ihren API Key ein",
+        "createFailed": "Fehler",
+        "createFailedDesc": "API Key konnte nicht erstellt werden",
+        "copyFailed": "Fehler",
+        "copyFailedDesc": "Kopieren fehlgeschlagen. Bitte manuell kopieren."
+      }
+    },
+    "playgroundQuickstart": {
+      "title": "Bereit für Ihre erste KI-Anfrage?",
+      "description": "Probieren Sie einen dieser Beispiel-Prompts aus, oder schreiben Sie Ihren eigenen!",
+      "dismiss": "Schließen",
+      "tip": "Tipp: Wählen Sie ein Modell im Panel rechts, dann geben Sie Ihren Prompt ein oder klicken Sie auf ein Beispiel.",
+      "examples": {
+        "translate": {
+          "title": "Text übersetzen",
+          "prompt": "Übersetze \"Hallo, wie geht es dir?\" ins Englische, Französische und Spanische."
+        },
+        "summarize": {
+          "title": "Text zusammenfassen",
+          "prompt": "Fasse dies in 3 Stichpunkten zusammen: KI verändert die Arbeitsweise von Unternehmen durch Automatisierung repetitiver Aufgaben, Verbesserung von Entscheidungen durch Datenanalysen und Optimierung der Kundenerfahrung durch Personalisierung."
+        },
+        "code": {
+          "title": "Code schreiben",
+          "prompt": "Schreibe eine JavaScript-Funktion, die eine E-Mail-Adresse mit Regex validiert. Füge Beispiele für gültige und ungültige Eingaben hinzu."
+        },
+        "creative": {
+          "title": "Kreativ sein",
+          "prompt": "Schreibe einen kurzen, einprägsamen Slogan für eine KI-gestützte Compliance-Plattform."
+        }
+      },
+      "celebration": {
+        "title": "Großartig! 🎉",
+        "description": "Sie haben Ihre erste KI-Anfrage abgeschlossen! Jetzt können Sie tolle Dinge bauen.",
+        "continue": "Weiter erkunden",
+        "dashboard": "Zum Dashboard"
+      }
+    },
+    "providerExplainer": {
+      "strengths": "Stärken",
+      "models": "Verfügbare Modelle",
+      "speed": {
+        "fast": "⚡ Schnell",
+        "medium": "🔄 Mittel",
+        "slow": "🐢 Langsam"
+      },
+      "cost": {
+        "low": "💚 Günstig",
+        "medium": "💛 Mittel",
+        "high": "💸 Teuer"
+      },
+      "anthropic": {
+        "description": "Fortgeschrittenes Reasoning und nuanciertes Verständnis",
+        "strength1": "Lange Dokumente (200K)",
+        "strength2": "Code-Generierung",
+        "strength3": "Bild-Analyse"
+      },
+      "scaleway": {
+        "description": "100% EU-gehostete Open-Source-Modelle",
+        "strength1": "Volle GDPR-Compliance",
+        "strength2": "Kostengünstig",
+        "strength3": "Keine Rate-Limits"
+      },
+      "vertex": {
+        "description": "Google Gemini mit multimodalen Fähigkeiten",
+        "strength1": "Multimodal (Text+Bild)",
+        "strength2": "Ultra-schnelle Antworten",
+        "strength3": "Hoher Durchsatz"
+      }
+    }
+  },
+  "beta": {
+    "badge": {
+      "title": "Beta-Version",
+      "description": "Sie nutzen die Beta-Version. Wir freuen uns über Ihr Feedback!"
+    }
+  },
+  "feedback": {
+    "title": "Feedback senden",
+    "description": "Helfen Sie uns zu verbessern, indem Sie Ihre Gedanken teilen.",
+    "type": {
+      "label": "Feedback-Typ"
+    },
+    "message": {
+      "label": "Ihr Feedback",
+      "placeholder": "Sagen Sie uns, was Sie denken..."
+    },
+    "button": {
+      "label": "Feedback senden",
+      "send": "Feedback senden",
+      "sending": "Wird gesendet...",
+      "cancel": "Abbrechen"
+    },
+    "success": {
+      "title": "Vielen Dank!",
+      "message": "Ihr Feedback wurde eingereicht."
+    },
+    "error": {
+      "empty": "Bitte geben Sie Ihr Feedback ein",
+      "submit": "Feedback konnte nicht gesendet werden"
+    }
   }
 }

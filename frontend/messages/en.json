@@ -304,7 +304,64 @@
     "paymentMethod": "Payment Method",
     "updatePayment": "Update Payment Method",
     "billingHistory": "Billing History",
-    "downloadInvoice": "Download Invoice"
+    "downloadInvoice": "Download Invoice",
+    "forecast": {
+      "title": "Credit Forecast",
+      "description": "Based on your usage over the last 30 days",
+      "daysRemaining": "days remaining",
+      "creditsPerDay": "credits/day",
+      "currentBalance": "Current Credits",
+      "dailyUsage": "Daily Usage",
+      "confidence": "Confidence",
+      "today": "Today",
+      "indefinite": "Indefinite",
+      "topUp": "Top Up Credits",
+      "status": {
+        "healthy": "Healthy",
+        "warning": "Running Low",
+        "critical": "Critical"
+      }
+    },
+    "lowCreditBanner": {
+      "dismiss": "Dismiss",
+      "topUp": "Top Up Now",
+      "warning": {
+        "title": "Credits Running Low",
+        "message": "Approximately {days} days of credits remaining."
+      },
+      "critical": {
+        "title": "Warning! Credits Almost Exhausted",
+        "message": "Only {days} days of credits remaining."
+      }
+    },
+    "invoices": {
+      "title": "Invoices",
+      "description": "View and download your invoices",
+      "empty": {
+        "title": "No Invoices Yet",
+        "description": "Invoices will appear here after your first purchase."
+      },
+      "columns": {
+        "number": "Invoice",
+        "date": "Date",
+        "credits": "Credits",
+        "amount": "Amount",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "status": {
+        "draft": "Draft",
+        "pending": "Pending",
+        "paid": "Paid",
+        "overdue": "Overdue",
+        "cancelled": "Cancelled",
+        "refunded": "Refunded"
+      },
+      "actions": {
+        "download": "Download PDF",
+        "view": "View Details"
+      }
+    }
   },
   "settings": {
     "title": "Settings",
@@ -354,5 +411,281 @@
     "apiReference": "API Reference",
     "support": "Support",
     "status": "Status"
+  },
+  "marketing": {
+    "social": {
+      "aiAssistant": {
+        "button": "AI Assistant",
+        "dialog": {
+          "title": "AI Assistant"
+        },
+        "loading": "AI is analyzing your text...",
+        "result": "Result",
+        "optimized": "Optimized",
+        "hashtags": "Recommended Hashtags",
+        "info": "You can edit the text before applying.",
+        "regenerate": "Regenerate",
+        "copy": "Copy",
+        "copied": "Copied!",
+        "apply": "Apply",
+        "actions": {
+          "improve": "Improve Text",
+          "improveDesc": "AI optimizes style and engagement",
+          "hashtags": "Suggest Hashtags",
+          "hashtagsDesc": "Generate relevant hashtags",
+          "optimize": "Optimize for Platform",
+          "optimizeDesc": "Adapt for the platform",
+          "shorten": "Shorten",
+          "shortenDesc": "Reduce text to essentials",
+          "expand": "Expand",
+          "expandDesc": "Add more details",
+          "translate": "Translate",
+          "translateDesc": "Translate to English"
+        }
+      }
+    }
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome to AI Orchestra Gateway",
+      "description": "Your unified gateway to the world's best AI models with enterprise-grade security.",
+      "getStarted": "Get Started",
+      "skip": "Skip"
+    },
+    "welcomeModal": {
+      "skip": "Skip",
+      "back": "Back",
+      "next": "Next",
+      "getStarted": "Get Started",
+      "progressLabel": "Step {current} of {total}",
+      "featuresLabel": "Key features",
+      "slideIndicatorsLabel": "Slide navigation",
+      "goToSlide": "Go to slide {slide}",
+      "skipAriaLabel": "Skip onboarding",
+      "backAriaLabel": "Go to previous slide",
+      "nextAriaLabel": "Go to next slide",
+      "getStartedAriaLabel": "Complete onboarding and get started",
+      "slides": {
+        "welcome": {
+          "title": "Welcome to AI Orchestra Gateway",
+          "description": "Your unified gateway to the world's best AI models with enterprise-grade security and privacy controls.",
+          "feature1": "Multi-provider support (Anthropic, Google, Scaleway)",
+          "feature2": "EU-hosted data residency",
+          "feature3": "Built-in PII protection"
+        },
+        "apiKey": {
+          "title": "Create Your API Key",
+          "description": "Generate a secure API key in seconds. One key, all providers.",
+          "feature1": "Single key for all AI providers",
+          "feature2": "Customizable rate limits",
+          "feature3": "Usage tracking per key"
+        },
+        "playground": {
+          "title": "Try the Playground",
+          "description": "Test AI models instantly without writing code. Compare responses across providers.",
+          "feature1": "Real-time streaming responses",
+          "feature2": "Model comparison side-by-side",
+          "feature3": "Save and share prompts"
+        },
+        "dashboard": {
+          "title": "Monitor Your Usage",
+          "description": "Track costs, usage, and performance in real-time with our comprehensive dashboard.",
+          "feature1": "Cost breakdown by provider",
+          "feature2": "Request latency metrics",
+          "feature3": "Credit balance tracking"
+        }
+      }
+    },
+    "steps": {
+      "welcome": {
+        "title": "Welcome",
+        "description": "Learn about AI Orchestra Gateway"
+      },
+      "apiKey": {
+        "title": "Create API Key",
+        "description": "Generate your first API key"
+      },
+      "playground": {
+        "title": "Try Playground",
+        "description": "Send your first AI request"
+      },
+      "dashboard": {
+        "title": "Explore Dashboard",
+        "description": "View usage and analytics"
+      },
+      "plan": {
+        "title": "Choose Plan",
+        "description": "Select a pricing plan"
+      }
+    },
+    "progress": {
+      "title": "Getting Started",
+      "complete": "Complete Your Setup",
+      "description": "Follow these steps to get the most out of AI Orchestra Gateway",
+      "skipOnboarding": "Skip onboarding"
+    },
+    "emptyStates": {
+      "dashboard": {
+        "title": "No activity yet",
+        "description": "Get started by creating your first API key and sending a request through the Playground."
+      },
+      "apiKeys": {
+        "title": "No API keys",
+        "description": "Create your first API key to start making requests to AI providers."
+      },
+      "usage": {
+        "title": "No usage data",
+        "description": "You haven't made any API requests yet. Try the Playground to see your usage statistics."
+      },
+      "billing": {
+        "title": "No active plan",
+        "description": "Choose a plan to unlock more credits and features."
+      }
+    },
+    "apiKeyWizard": {
+      "stepLabel": "Step {step} of {total}",
+      "later": "Later",
+      "back": "Back",
+      "getStarted": "Let's Go",
+      "creating": "Creating...",
+      "createKey": "Create Key",
+      "continue": "Continue",
+      "copyFirst": "Copy key to continue",
+      "intro": {
+        "title": "Create Your First API Key",
+        "description": "API keys let you access all AI models through a single, unified interface.",
+        "feature1": "One key for all AI providers",
+        "feature2": "Secure and encrypted",
+        "feature3": "Track usage per key"
+      },
+      "name": {
+        "title": "Name Your API Key",
+        "description": "Give your key a descriptive name so you can identify it later.",
+        "label": "Key Name",
+        "placeholder": "e.g., Production Key, Development Key",
+        "hint": "Tip: Use names like \"Production\", \"Testing\", or \"My App\""
+      },
+      "created": {
+        "title": "API Key Created!",
+        "description": "Your API key is ready. Copy it now - you won't be able to see it again!",
+        "warning": "Save this key securely! It will only be shown once.",
+        "keyLabel": "Your API Key"
+      },
+      "nextSteps": {
+        "title": "What's Next?",
+        "description": "Try your new API key in the Playground or start integrating it into your app.",
+        "playground": "Try the Playground",
+        "playgroundDesc": "Send your first AI request without coding",
+        "dashboard": "Go to Dashboard",
+        "dashboardDesc": "Manage your keys and view usage"
+      },
+      "success": {
+        "created": "Success!",
+        "createdDesc": "Your API key has been created",
+        "copied": "Copied!",
+        "copiedDesc": "API key copied to clipboard"
+      },
+      "error": {
+        "noName": "Error",
+        "noNameDesc": "Please enter a name for your API key",
+        "createFailed": "Error",
+        "createFailedDesc": "Failed to create API key",
+        "copyFailed": "Error",
+        "copyFailedDesc": "Failed to copy. Please copy manually."
+      }
+    },
+    "playgroundQuickstart": {
+      "title": "Ready for your first AI request?",
+      "description": "Try one of these example prompts to see the AI in action, or write your own!",
+      "dismiss": "Dismiss",
+      "tip": "Tip: Select a model from the panel on the right, then type your prompt or click an example above.",
+      "examples": {
+        "translate": {
+          "title": "Translate text",
+          "prompt": "Translate \"Hello, how are you?\" to German, French, and Spanish."
+        },
+        "summarize": {
+          "title": "Summarize text",
+          "prompt": "Summarize this in 3 bullet points: AI is transforming how businesses operate by automating repetitive tasks, enhancing decision-making with data analytics, and improving customer experiences through personalization."
+        },
+        "code": {
+          "title": "Write code",
+          "prompt": "Write a JavaScript function that validates an email address using regex. Include examples of valid and invalid inputs."
+        },
+        "creative": {
+          "title": "Be creative",
+          "prompt": "Write a short, catchy tagline for an AI-powered legal compliance platform."
+        }
+      },
+      "celebration": {
+        "title": "Awesome! 🎉",
+        "description": "You've completed your first AI request! You're now ready to build amazing things.",
+        "continue": "Continue Exploring",
+        "dashboard": "Go to Dashboard"
+      }
+    },
+    "providerExplainer": {
+      "strengths": "Strengths",
+      "models": "Available Models",
+      "speed": {
+        "fast": "⚡ Fast",
+        "medium": "🔄 Medium",
+        "slow": "🐢 Slow"
+      },
+      "cost": {
+        "low": "💚 Low",
+        "medium": "💛 Medium",
+        "high": "💸 High"
+      },
+      "anthropic": {
+        "description": "Advanced reasoning and nuanced understanding",
+        "strength1": "Long documents (200K)",
+        "strength2": "Code generation",
+        "strength3": "Vision analysis"
+      },
+      "scaleway": {
+        "description": "100% EU-hosted open-source models",
+        "strength1": "Full GDPR compliance",
+        "strength2": "Cost-effective",
+        "strength3": "No rate limits"
+      },
+      "vertex": {
+        "description": "Google Gemini with multimodal capabilities",
+        "strength1": "Multimodal (text+image)",
+        "strength2": "Ultra-fast responses",
+        "strength3": "High throughput"
+      }
+    }
+  },
+  "beta": {
+    "badge": {
+      "title": "Beta Version",
+      "description": "You are using the beta version. We welcome your feedback!"
+    }
+  },
+  "feedback": {
+    "title": "Send Feedback",
+    "description": "Help us improve by sharing your thoughts.",
+    "type": {
+      "label": "Feedback Type"
+    },
+    "message": {
+      "label": "Your Feedback",
+      "placeholder": "Tell us what you think..."
+    },
+    "button": {
+      "label": "Send Feedback",
+      "send": "Send Feedback",
+      "sending": "Sending...",
+      "cancel": "Cancel"
+    },
+    "success": {
+      "title": "Thank you!",
+      "message": "Your feedback has been submitted."
+    },
+    "error": {
+      "empty": "Please enter your feedback",
+      "submit": "Failed to submit feedback"
+    }
   }
 }

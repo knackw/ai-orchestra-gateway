@@ -13,6 +13,8 @@ import {
   ChevronLeft,
   ChevronRight,
   LogOut,
+  ShieldCheck,
+  Settings2,
 } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -23,6 +25,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { useUser } from '@/contexts/UserContext'
 
 interface SidebarProps {
   collapsed: boolean
@@ -39,6 +42,7 @@ interface NavItem {
 const mainNavItems: NavItem[] = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { label: 'API Keys', href: '/api-keys', icon: Key },
+  { label: 'API Konfiguration', href: '/proxy-config', icon: Settings2 },
   { label: 'Usage & Analytics', href: '/analytics', icon: BarChart3 },
   { label: 'Billing', href: '/billing', icon: CreditCard },
   { label: 'Settings', href: '/settings', icon: Settings },
@@ -51,6 +55,7 @@ const helpNavItems: NavItem[] = [
 
 export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   const pathname = usePathname()
+  const { isAdmin, email, name } = useUser()
 
   const NavLink = ({ item }: { item: NavItem }) => {
     const Icon = item.icon
@@ -127,6 +132,16 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
         {helpNavItems.map((item) => (
           <NavLink key={item.href} item={item} />
         ))}
+
+        {/* Admin Link - only shown for admin users */}
+        {isAdmin && (
+          <>
+            <div className="my-3">
+              <Separator />
+            </div>
+            <NavLink item={{ label: 'Admin', href: '/admin', icon: ShieldCheck }} />
+          </>
+        )}
       </nav>
 
       {/* User Info */}
@@ -144,9 +159,9 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
 
           {!collapsed && (
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium truncate">John Doe</p>
+              <p className="text-sm font-medium truncate">{name || 'Benutzer'}</p>
               <p className="text-xs text-muted-foreground truncate">
-                john@example.com
+                {email || ''}
               </p>
             </div>
           )}

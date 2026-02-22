@@ -30,11 +30,15 @@ export default function SettingsPage() {
     timezone: 'UTC',
   }
 
-  const apiSettings = {
+  const apiSettings: {
+    defaultProvider: string
+    euOnlyMode: boolean
+    rateLimitPerMinute: number
+    webhookUrl?: string
+  } = {
     defaultProvider: 'anthropic',
     euOnlyMode: false,
     rateLimitPerMinute: 60,
-    webhookUrl: undefined,
   }
 
   const handleProfileUpdate = async (data: { name: string; email: string; avatarUrl?: string }) => {

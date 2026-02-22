@@ -19,6 +19,7 @@ import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 
 export default function UsersPage() {
   const router = useRouter()
@@ -64,7 +65,7 @@ export default function UsersPage() {
       filtered = filtered.filter(
         (u) =>
           u.email.toLowerCase().includes(query) ||
-          u.name?.toLowerCase().includes(query) ||
+          u.full_name?.toLowerCase().includes(query) ||
           u.id.toLowerCase().includes(query)
       )
     }
@@ -140,19 +141,19 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Benutzer</h1>
-          <p className="text-muted-foreground">
-            Verwalten Sie Benutzer und deren Rollen
-          </p>
-        </div>
-        <Button onClick={() => setInviteDialogOpen(true)}>
-          <UserPlus className="mr-2 h-4 w-4" />
-          Benutzer einladen
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Benutzer"
+        description="Verwalten Sie Benutzer und deren Rollen"
+        helpPage="users"
+        icon={<UsersIcon className="h-6 w-6" />}
+        actions={
+          <Button onClick={() => setInviteDialogOpen(true)}>
+            <UserPlus className="mr-2 h-4 w-4" />
+            Benutzer einladen
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>

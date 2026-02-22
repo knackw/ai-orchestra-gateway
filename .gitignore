@@ -34,6 +34,11 @@ ENV/
 # Environment Variables
 .env
 .env.local
+.env.production
+.env.deploy
+
+# SSH Credentials (NEVER commit!)
+.ssh
 
 # Testing
 .pytest_cache/

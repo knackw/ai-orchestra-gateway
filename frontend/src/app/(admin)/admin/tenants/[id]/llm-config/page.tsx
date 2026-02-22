@@ -9,11 +9,12 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
-import { ArrowLeft, Save, RotateCcw, Shield } from 'lucide-react'
+import { ArrowLeft, Save, RotateCcw, Shield, Server } from 'lucide-react'
 import { getTenant, Tenant } from '@/lib/actions/admin/tenants'
-import { getLlmModels, LlmModel, updateTenantLlmConfig } from '@/lib/actions/admin/llm-config'
+import { getModels, LLMModel, updateTenantLlmConfig } from '@/lib/actions/admin/llm-config'
 import { toast } from 'sonner'
 import Link from 'next/link'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 
 interface TenantModelConfig {
   model_id: string
@@ -29,7 +30,7 @@ export default function TenantLlmConfigPage() {
   const tenantId = params.id as string
 
   const [tenant, setTenant] = useState<Tenant | null>(null)
-  const [models, setModels] = useState<LlmModel[]>([])
+  const [models, setModels] = useState<LLMModel[]>([])
   const [modelConfigs, setModelConfigs] = useState<Record<string, TenantModelConfig>>({})
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -42,7 +43,7 @@ export default function TenantLlmConfigPage() {
     try {
       const [tenantData, modelsData] = await Promise.all([
         getTenant(tenantId),
-        getLlmModels(),
+        getModels(),
       ])
       setTenant(tenantData)
       setModels(modelsData)
@@ -51,9 +52,8 @@ export default function TenantLlmConfigPage() {
       modelsData.forEach((model) => {
         configs[model.id] = {
           model_id: model.id,
-          enabled: model.enabled,
-          rate_limit: model.rate_limit,
-          max_tokens: model.max_tokens,
+          enabled: model.is_active,
+          max_tokens: model.default_max_tokens,
         }
       })
       setModelConfigs(configs)
@@ -147,7 +147,7 @@ export default function TenantLlmConfigPage() {
   const enabledCount = Object.values(modelConfigs).filter((c) => c.enabled).length
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
+    <div className="space-y-6">
       <div className="flex items-center gap-4">
         <Link href="/admin/tenants">
           <Button variant="ghost" size="icon">
@@ -155,20 +155,24 @@ export default function TenantLlmConfigPage() {
           </Button>
         </Link>
         <div className="flex-1">
-          <h1 className="text-3xl font-bold tracking-tight">LLM-Konfiguration</h1>
-          <p className="text-muted-foreground">
-            Modelle für {tenant.name} konfigurieren
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={handleReset} disabled={saving}>
-            <RotateCcw className="mr-2 h-4 w-4" />
-            Zurücksetzen
-          </Button>
-          <Button onClick={handleSave} disabled={saving}>
-            <Save className="mr-2 h-4 w-4" />
-            {saving ? 'Speichert...' : 'Speichern'}
-          </Button>
+          <AdminPageHeader
+            title="LLM-Konfiguration"
+            description={`Modelle für ${tenant.name} konfigurieren`}
+            helpPage="llm-config"
+            icon={<Server className="h-6 w-6" />}
+            actions={
+              <div className="flex gap-2">
+                <Button variant="outline" onClick={handleReset} disabled={saving}>
+                  <RotateCcw className="mr-2 h-4 w-4" />
+                  Zurücksetzen
+                </Button>
+                <Button onClick={handleSave} disabled={saving}>
+                  <Save className="mr-2 h-4 w-4" />
+                  {saving ? 'Speichert...' : 'Speichern'}
+                </Button>
+              </div>
+            }
+          />
         </div>
       </div>
 
@@ -229,23 +233,18 @@ export default function TenantLlmConfigPage() {
                     <div className="space-y-1 flex-1">
                       <div className="flex items-center gap-2">
                         <Label htmlFor={`model-${model.id}`} className="text-base font-medium">
-                          {model.name}
+                          {model.display_name || model.name}
                         </Label>
-                        {model.provider === 'anthropic' && (
-                          <Badge variant="outline">Anthropic</Badge>
-                        )}
-                        {model.provider === 'scaleway' && (
-                          <Badge variant="outline">Scaleway</Badge>
-                        )}
-                        {model.eu_compliant && (
+                        <Badge variant="outline">{model.provider_id}</Badge>
+                        {model.supports_streaming && (
                           <Badge variant="outline" className="text-green-600 border-green-600">
                             <Shield className="mr-1 h-3 w-3" />
-                            EU
+                            Streaming
                           </Badge>
                         )}
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        {model.description || 'Kein Beschreibung verfügbar'}
+                        Max. {model.max_tokens.toLocaleString()} Tokens
                       </p>
                     </div>
                     <Switch
@@ -266,7 +265,7 @@ export default function TenantLlmConfigPage() {
                           type="number"
                           value={config.rate_limit || ''}
                           onChange={(e) => handleRateLimitChange(model.id, e.target.value)}
-                          placeholder={`Standard: ${model.rate_limit || 'Unbegrenzt'}`}
+                          placeholder="Standard: Unbegrenzt"
                         />
                       </div>
                       <div className="space-y-2">
@@ -278,7 +277,7 @@ export default function TenantLlmConfigPage() {
                           type="number"
                           value={config.max_tokens || ''}
                           onChange={(e) => handleMaxTokensChange(model.id, e.target.value)}
-                          placeholder={`Standard: ${model.max_tokens || 'Unbegrenzt'}`}
+                          placeholder={`Standard: ${model.default_max_tokens || model.max_tokens}`}
                         />
                       </div>
                     </div>

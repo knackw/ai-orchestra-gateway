@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Download, Search, Filter, Eye, Calendar } from 'lucide-react'
+import { Download, Search, Filter, Eye, FileText } from 'lucide-react'
 import { getAuditLogs, AuditLog, exportAuditLogsCsv } from '@/lib/actions/admin/audit-logs'
 import { getTenants, Tenant } from '@/lib/actions/admin/tenants'
 import { DataTable } from '@/components/ui/data-table'
@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { toast } from 'sonner'
+import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 
 export default function AuditLogsPage() {
   const [logs, setLogs] = useState<AuditLog[]>([])
@@ -141,9 +142,9 @@ export default function AuditLogsPage() {
       },
     },
     {
-      accessorKey: 'user_email',
+      accessorKey: 'user.email',
       header: 'Benutzer',
-      cell: ({ row }) => row.original.user_email || '-',
+      cell: ({ row }) => row.original.user?.email || '-',
     },
     {
       accessorKey: 'ip_address',
@@ -195,17 +196,19 @@ export default function AuditLogsPage() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Audit-Logs</h1>
-          <p className="text-muted-foreground">System-Audit-Trail und Sicherheitsereignisse</p>
-        </div>
-        <Button onClick={handleExport}>
-          <Download className="mr-2 h-4 w-4" />
-          CSV exportieren
-        </Button>
-      </div>
+    <div className="space-y-6">
+      <AdminPageHeader
+        title="Audit-Logs"
+        description="System-Audit-Trail und Sicherheitsereignisse"
+        helpPage="audit-logs"
+        icon={<FileText className="h-6 w-6" />}
+        actions={
+          <Button onClick={handleExport}>
+            <Download className="mr-2 h-4 w-4" />
+            CSV exportieren
+          </Button>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card>
@@ -328,10 +331,10 @@ export default function AuditLogsPage() {
                   <div className="text-sm">{selectedLog.tenant.name}</div>
                 </div>
               )}
-              {selectedLog.user_email && (
+              {selectedLog.user?.email && (
                 <div>
                   <div className="text-sm font-medium text-muted-foreground">Benutzer</div>
-                  <div className="text-sm">{selectedLog.user_email}</div>
+                  <div className="text-sm">{selectedLog.user.email}</div>
                 </div>
               )}
               {selectedLog.ip_address && (

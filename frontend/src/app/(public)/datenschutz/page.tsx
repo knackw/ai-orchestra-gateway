@@ -67,7 +67,7 @@ export default function DatenschutzPage() {
             <li>IP-Adresse (anonymisiert nach 7 Tagen)</li>
           </ul>
           <p className="mb-4">
-            <strong>Wichtig:</strong> Unsere "Privacy Shield"-Technologie entfernt automatisch alle
+            <strong>Wichtig:</strong> Unsere &quot;Privacy Shield&quot;-Technologie entfernt automatisch alle
             personenbezogenen Daten (E-Mail, Telefon, IBAN) aus Ihren API-Anfragen, bevor diese an
             KI-Anbieter weitergeleitet werden.
           </p>
@@ -76,17 +76,66 @@ export default function DatenschutzPage() {
             Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an Systemsicherheit)
           </p>
 
-          <h3 className="text-xl font-semibold mb-3 mt-6">3.3 Cookies und lokale Speicherung</h3>
+          <h3 className="text-xl font-semibold mb-3 mt-6">3.3 Website Analytics (Cookieless)</h3>
           <p className="mb-4">
-            Wir verwenden folgende Cookies:
+            Wir nutzen ein <strong>DSGVO-konformes, selbst gehostetes Analytics-System</strong> zur
+            Analyse der Website-Nutzung. Dieses System ist vollständig cookieless und speichert
+            <strong> keine personenbezogenen Daten</strong>.
+          </p>
+          <div className="bg-green-50 dark:bg-green-950 p-4 rounded-lg mb-4">
+            <h4 className="font-semibold text-green-800 dark:text-green-200 mb-2">Datenschutzfreundliche Analyse:</h4>
+            <ul className="list-disc pl-6 space-y-1 text-green-700 dark:text-green-300">
+              <li><strong>Keine Cookies</strong> - keine Cookie-Banner erforderlich</li>
+              <li><strong>Keine IP-Adressen</strong> - IP wird nicht gespeichert oder verarbeitet</li>
+              <li><strong>Anonymisierte Session-IDs</strong> - tägliche Rotation, nicht rückverfolgbar</li>
+              <li><strong>Keine personenbezogenen Daten</strong> - nur aggregierte Statistiken</li>
+              <li><strong>100% Self-hosted</strong> - alle Daten bleiben auf unseren Servern in der EU</li>
+            </ul>
+          </div>
+          <p className="mb-4">
+            Erfasste Daten (vollständig anonymisiert):
+          </p>
+          <ul className="list-disc pl-6 mb-4 space-y-2">
+            <li>Seitenaufrufe und besuchte URLs</li>
+            <li>Referrer (woher Besucher kommen)</li>
+            <li>Gerätekategorie (Desktop/Mobile/Tablet)</li>
+            <li>Browser und Betriebssystem (generisch, z.B. &quot;Chrome/Windows&quot;)</li>
+            <li>Land (basierend auf anonymisierter Zeitzone)</li>
+            <li>Ungefähre Verweildauer</li>
+          </ul>
+          <p className="mb-4">
+            <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an Website-Optimierung).
+            Da keine personenbezogenen Daten verarbeitet werden, ist keine Einwilligung erforderlich.
+          </p>
+
+          <h3 className="text-xl font-semibold mb-3 mt-6">3.4 Cookies und lokale Speicherung</h3>
+          <p className="mb-4">
+            Wir verwenden <strong>nur technisch notwendige Cookies</strong>:
           </p>
           <ul className="list-disc pl-6 mb-4 space-y-2">
             <li><strong>Erforderliche Cookies:</strong> Session-Management, Authentifizierung (Supabase)</li>
             <li><strong>Funktionale Cookies:</strong> Theme-Einstellungen (Dark Mode), Sprachauswahl</li>
           </ul>
           <p className="mb-4">
+            <strong>Keine Marketing- oder Tracking-Cookies:</strong> Wir verwenden keine Cookies von
+            Drittanbietern wie Google Analytics, Facebook Pixel oder ähnlichen Tracking-Diensten.
+          </p>
+          <p className="mb-4">
             Sie können Cookies in Ihren Browser-Einstellungen deaktivieren, dies kann jedoch die
             Funktionalität der Website einschränken.
+          </p>
+
+          <h3 className="text-xl font-semibold mb-3 mt-6">3.5 AI-Crawler und robots.txt</h3>
+          <p className="mb-4">
+            Wir stellen Informationen über unsere Website für KI-Systeme bereit:
+          </p>
+          <ul className="list-disc pl-6 mb-4 space-y-2">
+            <li><strong>robots.txt:</strong> Steuert, welche Webcrawler unsere Seiten indexieren dürfen</li>
+            <li><strong>llms.txt:</strong> Informationen für KI-Assistenten über unser Angebot</li>
+          </ul>
+          <p className="mb-4">
+            Wir erlauben ausgewählten KI-Crawlern (z.B. GPTBot, ClaudeBot), öffentliche Seiten zu
+            indexieren. Sensible Bereiche (Admin, Dashboard, API) sind ausgeschlossen.
           </p>
         </section>
 
@@ -102,7 +151,7 @@ export default function DatenschutzPage() {
             <li><strong>Scaleway AI:</strong> Frankreich (EU) - DSGVO-konform</li>
           </ul>
           <p className="mb-4">
-            <strong>Wichtig:</strong> Alle personenbezogenen Daten werden durch unseren "Privacy Shield"
+            <strong>Wichtig:</strong> Alle personenbezogenen Daten werden durch unseren &quot;Privacy Shield&quot;
             automatisch entfernt, bevor Daten an KI-Provider übertragen werden.
           </p>
 

@@ -16,6 +16,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
+import { BetaBadge } from '@/components/shared/BetaBadge'
 
 interface HeaderProps {
   onMenuClick: () => void
@@ -73,6 +74,9 @@ export function Header({ onMenuClick }: HeaderProps) {
           </div>
         ))}
       </nav>
+
+      {/* Beta Badge */}
+      <BetaBadge className="hidden sm:flex" />
 
       {/* Spacer */}
       <div className="flex-1" />
